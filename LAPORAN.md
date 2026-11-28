@@ -2724,3 +2724,10 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Laras + Sari + Hana: enam pelajaran yang masih 3 soal kini 4 soal, semuanya dari kalimat pelajaran: suspensi (Apa itu saham), SID (Membuka rekening), fraksi harga (Lot & transaksi), rumus dividend yield (Laporan keuangan), pom-pom saham (Mengelola risiko), cek Daftar Efek Syariah (Praktik analisis). Penjelasan soal pom-pom dipangkas agar tidak membawa klaim baru. PDF modul dibuat ulang.
 - Nina: 6 baris frasa sumber baru di `KUIS_TAMBAHAN`, cek 2f-40 (setiap pelajaran minimal 4 soal) + 1 uji balik (frasa "fraksi harga" dihapus harus tertangkap); `node tests/cek.mjs` lolos. Dewi: 6 pelajaran di 390px gelap & 1280px terang, pengantar "Empat soal singkat", tanpa scroll horizontal & galat JS. Tegar: hanya teks kuis, tidak ada rahasia. Yoga: push ke main.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+
+### 28 Nov 2026, 21.xx WIB — Bima
+- Tugas prioritas Agenda masih menunggu sumber (ANDA & BUAT, BSSR, MBMA dicoba lagi Senin 07.xx; DPS AADI diperkirakan 7–8 Des; DES periode II belum terbit). Tim mengerjakan tugas pendukung; Kirana + Laras menulis usulan #73 dan Bima langsung memilihnya.
+- Laras + Sari + Hana: pelajaran Lot & transaksi, Laporan keuangan, Mengelola risiko kini 5 soal. Soal baru: biaya di kedua sisi saat sering keluar-masuk, arti EPS, meninjau alasan membeli tiap laporan kuartal; semua dari kalimat pelajaran, tanpa klaim baru. PDF modul dibuat ulang.
+- Nina: 3 baris frasa sumber baru di `KUIS_TAMBAHAN`, cek 2f-41 + 2 uji balik; `node tests/cek.mjs` lolos. Dewi: 3 pelajaran di 390px gelap & 1280px terang, pengantar "Lima soal singkat", tanpa scroll horizontal & galat JS. Tegar: hanya teks kuis, tidak ada rahasia. Yoga: push ke main.
+- Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+

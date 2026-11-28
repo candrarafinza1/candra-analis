@@ -88,7 +88,11 @@ const KUIS_TAMBAHAN = [
   ["lot-dan-transaksi", "Mengapa harga yang Anda masukkan di aplikasi kadang disesuaikan otomatis?", ["fraksi harga", "Besarnya fraksi bergantung pada rentang harga saham", "otomatis menyesuaikan harga yang Anda masukkan"]],
   ["laporan-keuangan", "Bagaimana cara menghitung dividend yield?", ["Dividend yield = dividen per saham ÷ harga saham × 100%"]],
   ["mengelola-risiko", "Apa yang dimaksud pom-pom saham?", ["harga dinaikkan beramai-ramai, lalu yang mengajak menjual duluan"]],
-  ["praktik-analisis-sendiri", "Di Bagian A, di mana Anda memastikan perusahaan itu masih tercatat syariah?", ["Cek di Daftar Efek Syariah periode berjalan"]]
+  ["praktik-analisis-sendiri", "Di Bagian A, di mana Anda memastikan perusahaan itu masih tercatat syariah?", ["Cek di Daftar Efek Syariah periode berjalan"]],
+  // Laras + Sari + Hana (28 Nov 21.xx): soal ke-5 untuk tiga pelajaran
+  ["lot-dan-transaksi", "Mengapa sering keluar-masuk saham justru bisa menggerus hasil?", ["Setiap kali membeli atau menjual, sekuritas mengenakan biaya", "Karena ada biaya di kedua sisi, harga harus naik melebihi total biaya dulu", "sering keluar-masuk saham justru menggerus hasil"]],
+  ["laporan-keuangan", "Apa itu EPS (laba per saham)?", ["laba bersih dibagi jumlah saham beredar", "PER = harga saham ÷ EPS"]],
+  ["mengelola-risiko", "Anda sudah menulis alasan membeli sebuah saham. Kapan sebaiknya alasan itu ditinjau?", ["Tentukan alasan membeli", "tinjau setiap laporan kuartal", "Jika alasannya sudah tidak berlaku, itu sinyal untuk mengevaluasi ulang"]]
 ];
 const cekKuisTambahan = (daftar, aturan) => {
   const salah = [];
@@ -108,13 +112,17 @@ ok(sKT.length === 0, `2f-39 kuis tambahan bersumber dari isi pelajaran: ${sKT.jo
 ok(MODUL.find((m) => m.id === "saham-syariah").kuis.length === 5 && MODUL.find((m) => m.id === "praktik-beli-pertama").kuis.length === 5,
   "2f-39: pelajaran Saham syariah & Praktik membeli masing-masing 5 soal");
 ok(MODUL.every((m) => m.kuis.length >= 4), "2f-40: setiap pelajaran minimal 4 soal (bagian baru ikut ditanyakan)");
+ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => MODUL.find((m) => m.id === id).kuis.length === 5),
+  "2f-41: pelajaran Lot & transaksi, Laporan keuangan, Mengelola risiko masing-masing 5 soal");
 {
   const salin = () => JSON.parse(JSON.stringify(MODUL));
   const ujiBalik = [
     [(d) => { d.find((m) => m.id === "saham-syariah").kuis[3].soal = "Soal karangan?"; }, "tanpa daftar frasa sumber"],
     [(d) => { const m = d.find((x) => x.id === "praktik-beli-pertama"); m.isi = m.isi.replace("Dana yang tidak terpakai dikembalikan ke RDN", "Dana dikembalikan"); }, "tidak ada di isi pelajaran"],
     [(d) => { d.find((m) => m.id === "apa-itu-saham").kuis.push({ soal: "Baru?", pilihan: ["a", "b", "c"], benar: 0, jelas: "x" }); }, "tanpa daftar frasa sumber"],
-    [(d) => { const m = d.find((x) => x.id === "lot-dan-transaksi"); m.isi = m.isi.replace("fraksi harga", "langkah harga"); }, "tidak ada di isi pelajaran"]
+    [(d) => { const m = d.find((x) => x.id === "lot-dan-transaksi"); m.isi = m.isi.replace("fraksi harga", "langkah harga"); }, "tidak ada di isi pelajaran"],
+    [(d) => { const m = d.find((x) => x.id === "laporan-keuangan"); m.isi = m.isi.replace("laba bersih dibagi jumlah saham beredar", "laba dibagi saham"); }, "tidak ada di isi pelajaran"],
+    [(d) => { const m = d.find((x) => x.id === "mengelola-risiko"); m.isi = m.isi.replace("tinjau setiap laporan kuartal", "tinjau sesekali"); }, "tidak ada di isi pelajaran"]
   ];
   for (const [ubah, pesan] of ujiBalik) {
     const d = salin(); ubah(d);

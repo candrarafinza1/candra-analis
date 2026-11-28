@@ -290,6 +290,16 @@ window.MODUL = [
         ],
         "benar": 0,
         "jelas": "Harga saham tidak bergerak per rupiah, melainkan per fraksi harga. Besarnya fraksi bergantung pada rentang harga saham."
+      },
+      {
+        "soal": "Mengapa sering keluar-masuk saham justru bisa menggerus hasil?",
+        "pilihan": [
+          "Karena setiap kali membeli atau menjual ada biaya, jadi harga harus naik melebihi total biaya dulu",
+          "Karena saham hanya boleh dijual sekali setahun",
+          "Karena harga saham selalu turun setelah dibeli"
+        ],
+        "benar": 0,
+        "jelas": "Setiap kali membeli atau menjual, sekuritas mengenakan biaya. Karena ada biaya di kedua sisi, harga harus naik melebihi total biaya dulu sebelum Anda benar-benar untung."
       }
     ],
     isi: `
@@ -355,6 +365,16 @@ window.MODUL = [
         ],
         "benar": 1,
         "jelas": "Dividend yield membandingkan dividen setahun dengan harga saham sekarang: dividen per saham ÷ harga saham × 100%."
+      },
+      {
+        "soal": "Apa itu EPS (laba per saham)?",
+        "pilihan": [
+          "Total penjualan perusahaan dalam setahun",
+          "Laba bersih dibagi jumlah saham beredar",
+          "Harga saham dibagi total ekuitas"
+        ],
+        "benar": 1,
+        "jelas": "EPS adalah laba bersih dibagi jumlah saham beredar. EPS dipakai untuk menghitung PER: harga saham ÷ EPS."
       }
     ],
     isi: `
@@ -430,6 +450,16 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "Pada pom-pom saham, harga dinaikkan beramai-ramai lalu yang mengajak menjual duluan. Karena itu, waspadai ajakan \"pasti naik\"."
+      },
+      {
+        "soal": "Anda sudah menulis alasan membeli sebuah saham. Kapan sebaiknya alasan itu ditinjau?",
+        "pilihan": [
+          "Tidak perlu ditinjau lagi",
+          "Setiap laporan kuartal; jika alasannya sudah tidak berlaku, itu sinyal untuk mengevaluasi ulang",
+          "Hanya saat ada yang mengajak di media sosial"
+        ],
+        "benar": 1,
+        "jelas": "Tentukan alasan membeli, tulis, lalu tinjau setiap laporan kuartal. Jika alasannya sudah tidak berlaku, itu sinyal untuk mengevaluasi ulang."
       }
     ],
     isi: `

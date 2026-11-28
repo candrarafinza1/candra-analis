@@ -1237,3 +1237,12 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Batasan: soal pajak dividen sengaja belum dibuat sampai rincian PMK 81/2024 selesai diperiksa (tugas Hana + Laras). Tanpa skor tersimpan, bahasa netral, bisa keyboard.
 - Usaha: kecil (Laras + Sari + Hana; Arif pengantar; Nina cek).
 - Status: dipilih Bima 28 Nov 19.xx; **selesai sesi yang sama** (Laras + Sari + Hana; Nina cek 2f-39 + 3 uji balik; Dewi 390px gelap & 1280px terang). Kirana meninjau di HP sungguhan begitu bisa.
+
+### 73. Kuis pelajaran: soal ke-5 untuk Lot & transaksi, Laporan keuangan, Mengelola risiko (Kirana + Laras, 28 Nov 2026, 21.xx WIB) — kecil, langsung dikerjakan
+- Masalah/peluang: tiga pelajaran ini masih punya kalimat penting yang belum pernah ditanyakan (biaya di kedua sisi, EPS, meninjau alasan membeli).
+- Ide: satu soal tambahan per pelajaran, jawabannya diambil dari kalimat pelajaran, tanpa klaim baru; kuis ulangan ikut punya pilihan soal lebih beragam.
+- Acuan tren: latihan pengambilan ingatan (retrieval practice) di aplikasi belajar.
+- Dampak bagi pemula: konsep biaya, EPS, dan kebiasaan meninjau alasan ikut dilatih, bukan hanya dibaca.
+- Aturan: tanpa biaya, hanya teks (ringan di HP murah), tanpa animasi baru, bisa keyboard (komponen kuis yang sama), tanpa bahasa ajakan beli/jual.
+- Status: dipilih Bima 28 Nov 21.xx, selesai sesi yang sama.
+
