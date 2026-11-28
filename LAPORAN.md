@@ -2719,7 +2719,7 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Nina: aturan tes kini 3–5 soal per pelajaran + soal tidak boleh ganda; cek 2f-39 (frasa sumber jawaban wajib ada di isi pelajaran) + 3 uji balik; `node tests/cek.mjs` lolos. Dewi: 3 pelajaran + halaman Belajar di 390px gelap & 1280px terang, tanpa scroll horizontal & galat JS. Tegar: hanya teks & data kuis, tidak ada rahasia. Yoga: push ke main.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
 
-### 28 Nov 2026, sesi 20.xx WIB (Bima)
+### 28 Nov 2026, 20.xx WIB — Bima
 - Tugas prioritas Agenda masih menunggu sumber (ANDA & BUAT, BSSR, MBMA dicoba lagi Senin 07.xx; dividen per saham AADI diperkirakan 7–8 Des). Tim mengerjakan tugas pendukung teratas.
 - Laras + Sari + Hana: enam pelajaran yang masih 3 soal kini 4 soal, semuanya dari kalimat pelajaran: suspensi (Apa itu saham), SID (Membuka rekening), fraksi harga (Lot & transaksi), rumus dividend yield (Laporan keuangan), pom-pom saham (Mengelola risiko), cek Daftar Efek Syariah (Praktik analisis). Penjelasan soal pom-pom dipangkas agar tidak membawa klaim baru. PDF modul dibuat ulang.
 - Nina: 6 baris frasa sumber baru di `KUIS_TAMBAHAN`, cek 2f-40 (setiap pelajaran minimal 4 soal) + 1 uji balik (frasa "fraksi harga" dihapus harus tertangkap); `node tests/cek.mjs` lolos. Dewi: 6 pelajaran di 390px gelap & 1280px terang, pengantar "Empat soal singkat", tanpa scroll horizontal & galat JS. Tegar: hanya teks kuis, tidak ada rahasia. Yoga: push ke main.
