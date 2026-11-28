@@ -39,6 +39,16 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "Harga saham bisa turun. Pakai uang yang bisa Anda tahan untuk jangka panjang."
+      },
+      {
+        "soal": "Apa yang bisa terjadi bila bursa menghentikan perdagangan sebuah saham (suspensi)?",
+        "pilihan": [
+          "Saham itu otomatis menjadi milik bursa",
+          "Untuk sementara saham itu tidak bisa dijual",
+          "Dividennya pasti dibagikan dua kali"
+        ],
+        "benar": 1,
+        "jelas": "Saat suspensi, saham untuk sementara tidak bisa diperdagangkan, jadi Anda belum bisa menjualnya."
       }
     ],
     isi: `
@@ -198,6 +208,16 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "Jangan menitipkan uang ke rekening pribadi seseorang. Transaksi resmi selalu lewat RDN atas nama Anda."
+      },
+      {
+        "soal": "Apa itu SID (Single Investor Identification)?",
+        "pilihan": [
+          "Nomor rekening bank pribadi Anda",
+          "Kode saham pertama yang Anda beli",
+          "Nomor identitas tunggal Anda sebagai investor di pasar modal Indonesia"
+        ],
+        "benar": 2,
+        "jelas": "SID adalah nomor identitas tunggal Anda sebagai investor di pasar modal Indonesia, didapat bersama rekening efek dan RDN."
       }
     ],
     isi: `
@@ -260,6 +280,16 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "Pada T+2 uang benar-benar berpindah dan saham tercatat di rekening efek Anda."
+      },
+      {
+        "soal": "Mengapa harga yang Anda masukkan di aplikasi kadang disesuaikan otomatis?",
+        "pilihan": [
+          "Harga saham bergerak per langkah tertentu yang disebut fraksi harga",
+          "Sekuritas boleh mengubah harga sesuka hati",
+          "Harga saham selalu dibulatkan ke ribuan rupiah"
+        ],
+        "benar": 0,
+        "jelas": "Harga saham tidak bergerak per rupiah, melainkan per fraksi harga. Besarnya fraksi bergantung pada rentang harga saham."
       }
     ],
     isi: `
@@ -315,6 +345,16 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "Satu angka tidak pernah cukup. Bandingkan dengan tahun-tahun sebelumnya dan dengan perusahaan sejenis."
+      },
+      {
+        "soal": "Bagaimana cara menghitung dividend yield?",
+        "pilihan": [
+          "Laba bersih ÷ total ekuitas × 100%",
+          "Dividen per saham ÷ harga saham × 100%",
+          "Harga saham ÷ EPS"
+        ],
+        "benar": 1,
+        "jelas": "Dividend yield membandingkan dividen setahun dengan harga saham sekarang: dividen per saham ÷ harga saham × 100%."
       }
     ],
     isi: `
@@ -380,6 +420,16 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "OJK menyediakan Kontak OJK 157 untuk bertanya atau melapor."
+      },
+      {
+        "soal": "Apa yang dimaksud pom-pom saham?",
+        "pilihan": [
+          "Membeli rutin dengan jumlah tetap tiap bulan",
+          "Menyebar modal ke beberapa saham dan sektor",
+          "Harga dinaikkan beramai-ramai, lalu yang mengajak menjual duluan"
+        ],
+        "benar": 2,
+        "jelas": "Pada pom-pom saham, harga dinaikkan beramai-ramai lalu yang mengajak menjual duluan. Karena itu, waspadai ajakan \"pasti naik\"."
       }
     ],
     isi: `
@@ -558,6 +608,16 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "Keputusan Anda harus bisa dijelaskan dengan alasan Anda sendiri."
+      },
+      {
+        "soal": "Di Bagian A, di mana Anda memastikan perusahaan itu masih tercatat syariah?",
+        "pilihan": [
+          "Di Daftar Efek Syariah periode berjalan",
+          "Di kolom komentar media sosial",
+          "Di iklan perusahaan itu"
+        ],
+        "benar": 0,
+        "jelas": "Status syariah dicek di Daftar Efek Syariah periode berjalan, karena daftarnya diperbarui berkala."
       }
     ],
     isi: `

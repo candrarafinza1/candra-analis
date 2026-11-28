@@ -81,7 +81,14 @@ const KUIS_TAMBAHAN = [
   ["saham-syariah", "Apa beda ISSI dan JII?", ["seluruh saham syariah di BEI", "30 saham syariah paling likuid", "70 saham syariah paling likuid"]],
   ["saham-syariah", "Selain memilih saham syariah, bagaimana agar cara bertransaksinya juga syariah?", ["Sharia Online Trading System (SOTS)", "fatwa DSN-MUI", "tidak memakai pembiayaan berbunga (margin)", "tidak melayani transaksi short selling"]],
   ["praktik-beli-pertama", "Anda memesan 10 lot saham lewat e-IPO. Apa yang bisa terjadi setelah penjatahan?", ["lebih sedikit dari yang dipesan, bahkan tidak mendapat sama sekali", "Dana yang tidak terpakai dikembalikan ke RDN"]],
-  ["praktik-beli-pertama", "Apa yang berubah mulai ex date?", ["tidak lagi berhak atas dividen itu", "harga saham sering turun", "bisa lebih kecil atau lebih besar daripada dividen"]]
+  ["praktik-beli-pertama", "Apa yang berubah mulai ex date?", ["tidak lagi berhak atas dividen itu", "harga saham sering turun", "bisa lebih kecil atau lebih besar daripada dividen"]],
+  // Laras + Sari + Hana (28 Nov 20.xx): soal ke-4 untuk enam pelajaran lain
+  ["apa-itu-saham", "Apa yang bisa terjadi bila bursa menghentikan perdagangan sebuah saham (suspensi)?", ["dihentikan perdagangannya (suspensi)", "untuk sementara tidak bisa dijual"]],
+  ["buka-rekening", "Apa itu SID (Single Investor Identification)?", ["nomor identitas tunggal Anda sebagai investor di pasar modal Indonesia"]],
+  ["lot-dan-transaksi", "Mengapa harga yang Anda masukkan di aplikasi kadang disesuaikan otomatis?", ["fraksi harga", "Besarnya fraksi bergantung pada rentang harga saham", "otomatis menyesuaikan harga yang Anda masukkan"]],
+  ["laporan-keuangan", "Bagaimana cara menghitung dividend yield?", ["Dividend yield = dividen per saham ÷ harga saham × 100%"]],
+  ["mengelola-risiko", "Apa yang dimaksud pom-pom saham?", ["harga dinaikkan beramai-ramai, lalu yang mengajak menjual duluan"]],
+  ["praktik-analisis-sendiri", "Di Bagian A, di mana Anda memastikan perusahaan itu masih tercatat syariah?", ["Cek di Daftar Efek Syariah periode berjalan"]]
 ];
 const cekKuisTambahan = (daftar, aturan) => {
   const salah = [];
@@ -100,12 +107,14 @@ const sKT = cekKuisTambahan(MODUL, KUIS_TAMBAHAN);
 ok(sKT.length === 0, `2f-39 kuis tambahan bersumber dari isi pelajaran: ${sKT.join("; ")}`);
 ok(MODUL.find((m) => m.id === "saham-syariah").kuis.length === 5 && MODUL.find((m) => m.id === "praktik-beli-pertama").kuis.length === 5,
   "2f-39: pelajaran Saham syariah & Praktik membeli masing-masing 5 soal");
+ok(MODUL.every((m) => m.kuis.length >= 4), "2f-40: setiap pelajaran minimal 4 soal (bagian baru ikut ditanyakan)");
 {
   const salin = () => JSON.parse(JSON.stringify(MODUL));
   const ujiBalik = [
     [(d) => { d.find((m) => m.id === "saham-syariah").kuis[3].soal = "Soal karangan?"; }, "tanpa daftar frasa sumber"],
     [(d) => { const m = d.find((x) => x.id === "praktik-beli-pertama"); m.isi = m.isi.replace("Dana yang tidak terpakai dikembalikan ke RDN", "Dana dikembalikan"); }, "tidak ada di isi pelajaran"],
-    [(d) => { d.find((m) => m.id === "apa-itu-saham").kuis.push({ soal: "Baru?", pilihan: ["a", "b", "c"], benar: 0, jelas: "x" }); }, "tanpa daftar frasa sumber"]
+    [(d) => { d.find((m) => m.id === "apa-itu-saham").kuis.push({ soal: "Baru?", pilihan: ["a", "b", "c"], benar: 0, jelas: "x" }); }, "tanpa daftar frasa sumber"],
+    [(d) => { const m = d.find((x) => x.id === "lot-dan-transaksi"); m.isi = m.isi.replace("fraksi harga", "langkah harga"); }, "tidak ada di isi pelajaran"]
   ];
   for (const [ubah, pesan] of ujiBalik) {
     const d = salin(); ubah(d);
