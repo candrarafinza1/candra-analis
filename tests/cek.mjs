@@ -66,11 +66,50 @@ for (const m of MODUL) {
   ok(m.id && m.judul && m.ringkas && m.isi, `pelajaran ${m.id} tidak lengkap`);
   ok(!idModul.has(m.id), `id pelajaran ganda: ${m.id}`); idModul.add(m.id);
   // Kuis (Laras, 29 Okt): 3 soal, 3 pilihan, satu jawaban benar yang valid, ada penjelasan
-  ok(Array.isArray(m.kuis) && m.kuis.length === 3, `pelajaran ${m.id}: kuis harus 3 soal`);
+  // Laras (28 Nov 19.xx): pelajaran panjang boleh 4–5 soal agar bagian barunya ikut diuji; minimal tetap 3.
+  ok(Array.isArray(m.kuis) && m.kuis.length >= 3 && m.kuis.length <= 5, `pelajaran ${m.id}: kuis harus 3–5 soal`);
+  ok(new Set((m.kuis || []).map((q) => q.soal)).size === (m.kuis || []).length, `pelajaran ${m.id}: soal kuis tidak boleh ganda`);
   for (const q of m.kuis || []) {
     ok(q.soal && q.jelas && Array.isArray(q.pilihan) && q.pilihan.length === 3 && new Set(q.pilihan).size === 3,
       `pelajaran ${m.id}: soal kuis tidak lengkap: ${q.soal}`);
     ok(Number.isInteger(q.benar) && q.benar >= 0 && q.benar < (q.pilihan || []).length, `pelajaran ${m.id}: kunci kuis tidak valid: ${q.soal}`);
+  }
+}
+// Nina + Laras (28 Nov 19.xx, cek 2f-39): soal ke-4 & ke-5 tidak boleh membawa klaim baru. Untuk tiap soal tambahan,
+// frasa kunci jawaban benarnya wajib tertulis di isi pelajaran yang sama (teks tanpa tag).
+const KUIS_TAMBAHAN = [
+  ["saham-syariah", "Apa beda ISSI dan JII?", ["seluruh saham syariah di BEI", "30 saham syariah paling likuid", "70 saham syariah paling likuid"]],
+  ["saham-syariah", "Selain memilih saham syariah, bagaimana agar cara bertransaksinya juga syariah?", ["Sharia Online Trading System (SOTS)", "fatwa DSN-MUI", "tidak memakai pembiayaan berbunga (margin)", "tidak melayani transaksi short selling"]],
+  ["praktik-beli-pertama", "Anda memesan 10 lot saham lewat e-IPO. Apa yang bisa terjadi setelah penjatahan?", ["lebih sedikit dari yang dipesan, bahkan tidak mendapat sama sekali", "Dana yang tidak terpakai dikembalikan ke RDN"]],
+  ["praktik-beli-pertama", "Apa yang berubah mulai ex date?", ["tidak lagi berhak atas dividen itu", "harga saham sering turun", "bisa lebih kecil atau lebih besar daripada dividen"]]
+];
+const cekKuisTambahan = (daftar, aturan) => {
+  const salah = [];
+  for (const m of daftar) {
+    if (!m.kuis || m.kuis.length <= 3) continue;
+    const teks = m.isi.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    m.kuis.slice(3).forEach((q) => {
+      const a = aturan.find(([id, soal]) => id === m.id && soal === q.soal);
+      if (!a) { salah.push(`${m.id}: soal tambahan tanpa daftar frasa sumber: ${q.soal}`); return; }
+      a[2].forEach((f) => { if (!teks.includes(f)) salah.push(`${m.id}: frasa "${f}" tidak ada di isi pelajaran`); });
+    });
+  }
+  return salah;
+};
+const sKT = cekKuisTambahan(MODUL, KUIS_TAMBAHAN);
+ok(sKT.length === 0, `2f-39 kuis tambahan bersumber dari isi pelajaran: ${sKT.join("; ")}`);
+ok(MODUL.find((m) => m.id === "saham-syariah").kuis.length === 5 && MODUL.find((m) => m.id === "praktik-beli-pertama").kuis.length === 5,
+  "2f-39: pelajaran Saham syariah & Praktik membeli masing-masing 5 soal");
+{
+  const salin = () => JSON.parse(JSON.stringify(MODUL));
+  const ujiBalik = [
+    [(d) => { d.find((m) => m.id === "saham-syariah").kuis[3].soal = "Soal karangan?"; }, "tanpa daftar frasa sumber"],
+    [(d) => { const m = d.find((x) => x.id === "praktik-beli-pertama"); m.isi = m.isi.replace("Dana yang tidak terpakai dikembalikan ke RDN", "Dana dikembalikan"); }, "tidak ada di isi pelajaran"],
+    [(d) => { d.find((m) => m.id === "apa-itu-saham").kuis.push({ soal: "Baru?", pilihan: ["a", "b", "c"], benar: 0, jelas: "x" }); }, "tanpa daftar frasa sumber"]
+  ];
+  for (const [ubah, pesan] of ujiBalik) {
+    const d = salin(); ubah(d);
+    ok(cekKuisTambahan(d, KUIS_TAMBAHAN).some((s) => s.includes(pesan)), `uji balik 2f-39: "${pesan}" harus tertangkap`);
   }
 }
 
@@ -5409,7 +5448,7 @@ for (const f of [...halaman, "data/modul.js", "data/istilah.js", "assets/app.js"
   };
   const sKJ = cekKunciModulPdf(MODUL, skripPyT);
   ok(sKJ.length === 0, `kunci jawaban modul PDF: ${sKJ.join("; ")}`);
-  ok(MODUL.reduce((a, m) => a + (m.kuis || []).length, 0) === MODUL.filter((m) => m.kuis && m.kuis.length).length * 3, "kunci jawaban modul PDF: setiap pelajaran berkuis punya 3 soal");
+  ok(MODUL.every((m) => !m.kuis || !m.kuis.length || (m.kuis.length >= 3 && m.kuis.length <= 5)), "kunci jawaban modul PDF: setiap pelajaran berkuis punya 3–5 soal");
   const modulRusak = (ubah) => { const d = JSON.parse(JSON.stringify(MODUL)); ubah(d[0].kuis[0]); return d; };
   const rusakKJ = [
     [modulRusak((q) => { q.benar = 3; }), skripPyT, "harus 0–2"],

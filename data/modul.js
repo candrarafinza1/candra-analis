@@ -94,6 +94,26 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "DES terbit akhir Mei dan akhir November. Karena itu status syariah sebuah saham bisa berubah."
+      },
+      {
+        "soal": "Apa beda ISSI dan JII?",
+        "pilihan": [
+          "ISSI berisi 30 saham syariah paling likuid, JII berisi seluruh saham syariah",
+          "ISSI berisi seluruh saham syariah di BEI, JII berisi 30 saham syariah paling likuid",
+          "Keduanya berisi saham yang disarankan untuk dibeli"
+        ],
+        "benar": 1,
+        "jelas": "ISSI mencakup seluruh saham syariah di BEI, sedangkan JII hanya 30 saham syariah paling likuid (JII70: 70 saham). Masuk indeks bukan berarti saham itu disarankan untuk dibeli."
+      },
+      {
+        "soal": "Selain memilih saham syariah, bagaimana agar cara bertransaksinya juga syariah?",
+        "pilihan": [
+          "Memakai pinjaman berbunga (margin) agar bisa membeli lebih banyak",
+          "Sering melakukan short selling",
+          "Memakai sekuritas yang menyediakan Sharia Online Trading System (SOTS)"
+        ],
+        "benar": 2,
+        "jelas": "SOTS dirancang mengikuti fatwa DSN-MUI, antara lain tidak memakai pembiayaan berbunga (margin) dan tidak melayani transaksi short selling."
       }
     ],
     isi: `
@@ -415,6 +435,26 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "Setiap laporan kuartal terbit, cek apakah alasan Anda dulu masih berlaku. Patokannya laporan keuangan, bukan pergerakan harga harian."
+      },
+      {
+        "soal": "Anda memesan 10 lot saham lewat e-IPO. Apa yang bisa terjadi setelah penjatahan?",
+        "pilihan": [
+          "Anda bisa mendapat kurang dari 10 lot, bahkan tidak mendapat sama sekali; dana yang tidak terpakai dikembalikan ke RDN",
+          "Anda selalu mendapat tepat 10 lot",
+          "Dana pesanan hangus bila Anda tidak mendapat saham"
+        ],
+        "benar": 0,
+        "jelas": "Setelah penjatahan, saham yang didapat bisa lebih sedikit dari pesanan atau tidak ada sama sekali. Dana yang tidak terpakai dikembalikan ke RDN."
+      },
+      {
+        "soal": "Apa yang berubah mulai ex date?",
+        "pilihan": [
+          "Dividen langsung masuk ke RDN semua pemegang saham",
+          "Pembeli mulai hari itu tidak lagi berhak atas dividen tersebut, sehingga harga saham sering turun",
+          "Harga saham selalu naik sebesar dividen"
+        ],
+        "benar": 1,
+        "jelas": "Ex date adalah hari bursa sesudah cum date. Hak atas dividen sudah tidak ikut lagi bersama saham, sehingga harga sering turun. Besar penurunannya tidak tetap, bisa lebih kecil atau lebih besar daripada dividen."
       }
     ],
     isi: `

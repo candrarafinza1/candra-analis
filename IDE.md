@@ -1228,3 +1228,12 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Batasan: soal sama persis dengan kuis pelajaran (tanpa soal baru), tanpa skor tersimpan, tanpa animasi, bisa keyboard, bahasa netral.
 - Usaha: kecil (Arif + Laras; Nina cek).
 - Status: dipilih Bima 28 Nov 18.xx; **selesai 28 Nov 18.xx** (Arif + Laras; Nina cek 2f-38 + 12 uji balik; Dewi 390px gelap & 1280px terang). Kirana meninjau di HP sungguhan begitu bisa.
+
+### 72. Kuis pelajaran: soal ke-4 dan ke-5 untuk bagian yang belum pernah diuji (Kirana + Laras, 28 Nov 2026, 19.xx WIB) ★ paling berdampak — kecil
+- Masalah: semua pelajaran punya tepat 3 soal, padahal "Saham syariah" (564 kata) dan "Praktik membeli saham pertama" (917 kata) sudah bertambah banyak. Indeks ISSI/JII, transaksi lewat SOTS, penjatahan e-IPO, dan arti ex date tidak pernah ditanyakan, sehingga Kuis ulangan juga tidak pernah memunculkannya.
+- Ide: tambah 2 soal di masing-masing pelajaran itu, semuanya diambil dari kalimat pelajaran (tanpa klaim baru). Pengantar kuis menyebut jumlah soal sebenarnya ("Lima soal singkat"). Kuis ulangan otomatis punya lebih banyak soal untuk dipilih acak.
+- Tren yang diacu: bank soal yang tumbuh mengikuti materi di aplikasi belajar.
+- Dampak bagi pemula: bagian penting yang sering membingungkan (beda ISSI dan JII, dana e-IPO yang tidak terpakai, harga turun di ex date) ikut diulang.
+- Batasan: soal pajak dividen sengaja belum dibuat sampai rincian PMK 81/2024 selesai diperiksa (tugas Hana + Laras). Tanpa skor tersimpan, bahasa netral, bisa keyboard.
+- Usaha: kecil (Laras + Sari + Hana; Arif pengantar; Nina cek).
+- Status: dipilih Bima 28 Nov 19.xx; **selesai sesi yang sama** (Laras + Sari + Hana; Nina cek 2f-39 + 3 uji balik; Dewi 390px gelap & 1280px terang). Kirana meninjau di HP sungguhan begitu bisa.

@@ -246,7 +246,10 @@
     var o = opsi || {};
     var form = el("form", { class: "kuis", "aria-labelledby": "judul-kuis", novalidate: "" });
     if (!o.tanpaJudul) form.appendChild(el("h2", { id: "judul-kuis", text: "Cek pemahaman" }));
-    form.appendChild(el("p", { class: "kuis-pengantar", text: o.pengantar || "Tiga soal singkat dari pelajaran ini. Pilih satu jawaban di tiap soal, lalu periksa. Tidak dinilai dan tidak disimpan." }));
+    // Laras (28 Nov 19.xx): jumlah soal kini 3–5 per pelajaran, jadi pengantar menyebut jumlah sebenarnya.
+    var JUMLAH_KATA = { 3: "Tiga", 4: "Empat", 5: "Lima" };
+    var nSoal = (JUMLAH_KATA[m.kuis.length] || String(m.kuis.length)) + " soal singkat";
+    form.appendChild(el("p", { class: "kuis-pengantar", text: o.pengantar || nSoal + " dari pelajaran ini. Pilih satu jawaban di tiap soal, lalu periksa. Tidak dinilai dan tidak disimpan." }));
     var umpan = [], soalFs = [], wadahPilihan = [], masukan = [], dilipat = [], salahTerakhir = [], tepatTerakhir = [];
     m.kuis.forEach(function (q, i) {
       // Dewi & Nina (18 Nov 08.xx, WCAG 3.3.1): umpan per soal (mis. "Belum dijawab.") terhubung ke kelompok soalnya.
