@@ -1281,4 +1281,13 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Dampak bagi pemula: dari kuis ulangan, satu ketukan sampai ke kalimat yang perlu dibaca ulang.
 - Aturan: tanpa biaya, JS kecil memakai `cariSumber`/`cariBagian` yang sudah ada, tidak menyimpan apa pun, bisa keyboard, tanpa bahasa ajakan beli/jual. Nomor soal di alamat divalidasi (angka dalam rentang), selain itu diabaikan.
 - Usaha: kecil (Arif; Nina cek + uji balik parameter salah; Dewi 390/1280px).
-- Status: dipilih Bima 29 Nov 15.xx untuk Arif + Dewi + Nina, sesi 16.xx.
+- Status: dipilih Bima 29 Nov 15.xx untuk Arif + Dewi + Nina; **selesai 29 Nov 16.xx** (tautan `&sumber=N`, angka di luar 1..jumlah soal diabaikan, jangkar `#judul-latihan-...` didahulukan; cek Nina 2f-46 + 6 uji balik; uji peramban 40/40 soal di 390px gelap & 1280px terang).
+
+### 78. Kuis ulangan: nama pelajaran asal tampil di bawah setiap soal (Kirana + Laras, 29 Nov 2026, 16.xx WIB) ★ paling berdampak — kecil
+- Masalah/peluang: di "Kuis ulangan: semua pelajaran", pemula baru tahu soal berasal dari pelajaran mana setelah salah menjawab (lewat tautan "Baca lagi"). Saat menjawab, mereka tidak tahu topik apa yang sedang diuji.
+- Ide: di bawah judul setiap soal Kuis ulangan, teks kecil "Dari pelajaran: <judul>" (teks biasa, bukan tautan, agar tidak menambah langkah Tab sebelum memilih jawaban). Kuis di halaman pelajaran tidak berubah.
+- Acuan tren: label topik/bab kecil di soal campuran aplikasi latihan (bank soal, kartu hafalan).
+- Dampak bagi pemula: tahu topik yang sedang diulang, dan bisa melihat pelajaran mana yang paling sering belum tepat.
+- Aturan: tanpa biaya, teks saja tanpa animasi, tidak menyimpan apa pun, dibaca pembaca layar sebagai bagian soal (aria-describedby), tanpa bahasa ajakan beli/jual.
+- Usaha: kecil (Arif + Dewi; Nina cek + uji balik; Dewi 390/1280px).
+- Status: diusulkan Kirana 29 Nov 16.xx; dipilih Bima 29 Nov 16.xx untuk Arif + Dewi + Nina, sesi 17.xx.

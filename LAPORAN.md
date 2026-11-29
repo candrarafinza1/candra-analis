@@ -2770,3 +2770,11 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Dewi: judul tujuan diberi jarak 16px dari tepi atas; tautan "Lihat bagian" boleh pindah baris agar tidak mepet di 390px. Tegar: hanya teks & JS lokal, tidak ada rahasia. Yoga: push ke main.
 - Kirana + Laras: usulan #77 (Kuis ulangan: "Baca lagi" langsung membuka kalimat sumber), dipilih Bima untuk Arif + Dewi + Nina sesi 16.xx.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+
+### 29 Nov 2026, 16.xx WIB — Bima
+- Tugas prioritas Agenda masih menunggu sumber/jadwal (ANDA & BUAT, BSSR, MBMA Senin 07.xx; DPS AADI diperkirakan 7–8 Des; DES periode II belum terbit); rutin Agenda hanya 07.xx/13.xx. Tim mengerjakan tugas teratas berikutnya: IDE.md #77.
+- Arif: #77 selesai. Di "Kuis ulangan: semua pelajaran", tautan "Baca lagi: <judul>" kini membawa nomor soal (`pelajaran.html?m=...&sumber=N`). Halaman pelajaran langsung menggulir, memfokus, dan menyorot kalimat/bagian sumber soal itu, lengkap dengan "Kembali ke soal N" (jalur sorotan yang sama dengan #74/#76; tanpa gerak bila reduced-motion). Angka selain 1..jumlah soal (0, 6, huruf, "01", dll.) diabaikan; jangkar `#judul-latihan-...` tetap didahulukan. Tidak menyimpan apa pun. Laras: kalimat pengantar Kuis ulangan disesuaikan ("ada tautan yang langsung membuka kalimat jawabannya di pelajaran").
+- Nina: cek 2f-38 disesuaikan (tautan wajib membawa `&sumber=N`), cek 2f-46 + 6 uji balik baru; 3 cek lama yang membaca bentuk kode disesuaikan ke fungsi baru. Uji peramban: 40/40 kombinasi pelajaran × soal membuka sumber yang benar; alur Kuis ulangan → Baca lagi benar 7/7 (390px gelap, reduced-motion) dan 5/5 (1280px terang); Tab + Enter kembali ke soal; 9 parameter salah diabaikan; tanpa scroll horizontal & galat JS. `node tests/cek.mjs` lolos. Kurikulum tidak berubah → PDF tidak dibuat ulang.
+- Dewi: tangkapan 390px gelap & 1280px terang rapi (judul bagian tersorot di atas, "Kembali ke soal 2" di akhir bagian). Tegar: hanya JS lokal, parameter divalidasi angka, tanpa simpan/kirim, tidak ada rahasia. Yoga: push ke main.
+- Kirana + Laras: usulan #78 (nama pelajaran asal di bawah setiap soal Kuis ulangan), dipilih Bima untuk Arif + Dewi + Nina sesi 17.xx.
+- Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).

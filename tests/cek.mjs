@@ -107,7 +107,7 @@ ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => M
     const salah = [];
     if (!(js.includes('text: "Lihat kalimat sumbernya"') && js.includes("buatKuis(m, { wadahIsi: wadah })") && /if \(!tepat && !q\.asal && o\.wadahIsi\) tautSumber\(u, q, i\)/.test(js)))
       salah.push("tautan Lihat kalimat sumbernya harus dipasang di kuis pelajaran");
-    const fTaut = js.slice(js.indexOf("function tautSumber("), js.indexOf("var kembaliTaut"));
+    const fTaut = js.slice(js.indexOf("function tujuanSumber("), js.indexOf("var kembaliTaut"));
     if (!(/prefers-reduced-motion: reduce/.test(fTaut) && /behavior: tenang \? "auto" : "smooth"/.test(fTaut) && /tujuan\.focus\(/.test(fTaut) && /setAttribute\("tabindex", "-1"\)/.test(fTaut)))
       salah.push("tautan sumber wajib menghormati reduced-motion dan memindah fokus");
     if (/setTimeout|setInterval/.test(fTaut)) salah.push("sorotan tanpa batas waktu");
@@ -181,6 +181,42 @@ ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => M
     [salin((q) => (q.sumberBagian ? { ...q, sumberFrasa: ["Dividen"] } : q)), js, "bukan keduanya"],
     [MODUL, js.replace('"Lihat bagian: " + q.sumberBagian', '"Baca lagi"'), "harus dipasang"]
   ]) ok(cek45(modul, jsRusak).some((x) => x.includes(pesan)), `uji balik 2f-45: "${pesan}" harus tertangkap`);
+}
+// Nina (29 Nov 16.xx, cek 2f-46, IDE.md #77): tautan "Baca lagi" di Kuis ulangan membawa &sumber=<nomor soal>; halaman
+// pelajaran hanya memakai angka 1..jumlah soal (selain itu diabaikan), tidak mendahului jangkar #judul-latihan-..., dan
+// membuka sumber lewat jalur sorotSumber yang sama (reduced-motion & fokus sudah dicek 2f-43). Tidak menyimpan apa pun.
+{
+  const ambilF = (src, nama) => { const a = src.indexOf("function " + nama + "("); if (a < 0) return ""; const b = src.indexOf("\n  }\n", a); return src.slice(a, b + 4); };
+  const cek46 = (js) => {
+    const salah = [];
+    const fN = ambilF(js, "nomorSumberAlamat"), fB = ambilF(js, "bukaSumberDariAlamat"), fR = ambilF(js, "renderPelajaran");
+    if (!fN || !fB) return ["fungsi nomorSumberAlamat/bukaSumberDariAlamat tidak ada"];
+    let nomor;
+    try { const cx = {}; vm.createContext(cx); vm.runInContext(fN + "\nglobalThis.f = nomorSumberAlamat;", cx); nomor = cx.f; }
+    catch (e) { return ["nomorSumberAlamat galat: " + e.message]; }
+    const kasus = [["1", 5, 0], ["5", 5, 4], ["3", 3, 2], ["6", 5, -1], ["0", 5, -1], ["-1", 5, -1], ["2a", 5, -1], ["abc", 5, -1],
+      ["", 5, -1], [null, 5, -1], ["01", 5, -1], [" 3", 5, -1], ["3.0", 5, -1], ["99", 5, -1], ["1e1", 5, -1], ["<b>1", 5, -1]];
+    for (const [x, n, harap] of kasus) { let h; try { h = nomor(x, n); } catch (e) { h = "galat"; } if (h !== harap) salah.push(`nomor sumber "${x}" (dari ${n} soal) harus ${harap}, didapat ${h}`); }
+    if (!/location\.hash\) return false/.test(fB)) salah.push("jangkar #judul-latihan didahulukan");
+    if (!/get\("sumber"\)/.test(fB) || !/kuis\.bukaSumber\(i\)/.test(fB)) salah.push("parameter sumber harus dibaca lalu dibuka lewat kuis.bukaSumber");
+    if (/localStorage|sessionStorage|fetch\(|XMLHttpRequest/.test(fN + fB)) salah.push("tanpa menyimpan/mengirim");
+    const iG = fR.indexOf("gulirJangkarPelajaran(wadah);"), iS = fR.indexOf("bukaSumberDariAlamat(kuisPelajaran, m);");
+    if (iS < 0 || iS < iG) salah.push("bukaSumberDariAlamat dipanggil sesudah semua kotak & jangkar");
+    if (!/form\.bukaSumber = function \(i\)[\s\S]{0,200}sorotSumber\(ts\.tujuan, i, ts\.bagian\)/.test(js)) salah.push("bukaSumber harus memakai sorotSumber");
+    if (!/"pelajaran\.html\?m=" \+ m\.id \+ \(adaSumber \? "&sumber=" \+ n : ""\)/.test(js)) salah.push("Baca lagi harus membawa &sumber=N");
+    return salah;
+  };
+  const js = readFileSync("assets/app.js", "utf8");
+  const s46 = cek46(js);
+  ok(!s46.length, "2f-46: " + s46.join("; "));
+  for (const [rusak, pesan] of [
+    [js.replace("/^[1-9][0-9]?$/", "/^[0-9]+$/"), 'nomor sumber "01"'],
+    [js.replace("return n <= jumlah ? n - 1 : -1;", "return n - 1;"), 'nomor sumber "6"'],
+    [js.replace(" || location.hash) return false;", ") return false;"), "jangkar"],
+    [js.replace("    bukaSumberDariAlamat(kuisPelajaran, m);\n", ""), "dipanggil sesudah"],
+    [js.replace('(adaSumber ? "&sumber=" + n : "")', '""'), "&sumber=N"],
+    [js.replace("var t = String(teks == null", "try { sessionStorage.x = teks; } catch (e) {} var t = String(teks == null"), "tanpa menyimpan"]
+  ]) ok(rusak !== js && cek46(rusak).some((x) => x.includes(pesan)), `uji balik 2f-46: "${pesan}" harus tertangkap`);
 }
 // Nina (29 Nov 07.xx, cek 2f-42): kini kedelapan pelajaran 5 soal
 ok(MODUL.length === 8 && MODUL.every((m) => m.kuis.length === 5), "2f-42: kedelapan pelajaran masing-masing 5 soal");
@@ -1621,11 +1657,11 @@ ok(!cekLaba9b({ laba9b: { 2025: 90, 2026: 100 }, sumber: [] }), "cek laba9b tida
   ok(sPelajaran.length === 0, `kotak istilah (pelajaran + kuis): ${sPelajaran.join("; ")}`);
   const rusakPelajaran = [
     // Istilah dipasang sesudah kuis ditambahkan → soal kuis ikut ditandai.
-    ["    pasangIstilah(wadah);\n    if (m.kuis && m.kuis.length) wadah.appendChild(buatKuis(m, { wadahIsi: wadah }));\n    wadah.appendChild(buatTandaiSelesai(m));",
-     "    if (m.kuis && m.kuis.length) wadah.appendChild(buatKuis(m, { wadahIsi: wadah }));\n    wadah.appendChild(buatTandaiSelesai(m));\n    pasangIstilah(wadah);",
+    ["    pasangIstilah(wadah);\n    var kuisPelajaran = m.kuis && m.kuis.length ? buatKuis(m, { wadahIsi: wadah }) : null;\n    if (kuisPelajaran) wadah.appendChild(kuisPelajaran);\n    wadah.appendChild(buatTandaiSelesai(m));",
+     "    var kuisPelajaran = m.kuis && m.kuis.length ? buatKuis(m, { wadahIsi: wadah }) : null;\n    if (kuisPelajaran) wadah.appendChild(kuisPelajaran);\n    wadah.appendChild(buatTandaiSelesai(m));\n    pasangIstilah(wadah);",
      "kuis tidak boleh berisi tombol istilah", blokRender],
     // Istilah tidak dipasang sama sekali di isi pelajaran.
-    ["    pasangIstilah(wadah);\n    if (m.kuis", "    if (m.kuis", "harus ditandai tepat sekali", blokRender],
+    ["    pasangIstilah(wadah);\n    var kuisPelajaran", "    var kuisPelajaran", "harus ditandai tepat sekali", blokRender],
     // Kuis memasang istilah di soal.
     ["    form.appendChild(fs);\n", "    form.appendChild(fs); pasangIstilah(fs);\n", "kuis tidak boleh berisi tombol istilah", blokRender],
     // Pilihan jawaban dijadikan tombol istilah tanpa label.
@@ -2536,7 +2572,8 @@ ok(!cekLaba9b({ laba9b: { 2025: 90, 2026: 100 }, sumber: [] }), "cek laba9b tida
         const m = MODUL[k], asli = m.kuis[nama === "awal" ? 0 : m.kuis.length - 1];
         if (!asli || q.soal !== asli.soal || q.jelas !== asli.jelas || q.benar !== asli.benar || JSON.stringify(q.pilihan) !== JSON.stringify(asli.pilihan))
           salah.push(`soal ulangan wajib sama persis dengan kuis pelajaran ${m.id} (${nama})`);
-        if (!q.asal || q.asal.href !== "pelajaran.html?m=" + m.id || q.asal.judul !== m.judul) salah.push(`asal soal wajib menaut ke pelajaran ${m.id}`);
+        const nSumber = m.kuis.indexOf(asli) + 1;   // Nina (29 Nov 16.xx, #77): tautan membawa nomor soal sumbernya
+        if (!q.asal || q.asal.href !== "pelajaran.html?m=" + m.id + "&sumber=" + nSumber || q.asal.judul !== m.judul) salah.push(`asal soal wajib menaut ke pelajaran ${m.id}`);
       });
     }
     const wadah = doc.createElement("div"); wadah.setAttribute("id", "kuis-ulangan");

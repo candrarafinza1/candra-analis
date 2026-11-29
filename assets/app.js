@@ -302,28 +302,38 @@
       for (var k = 0; k < h.length; k++) if (String(h[k].textContent).replace(/\s+/g, " ").trim() === judul) return h[k];
       return null;
     }
-    function tautSumber(u, q, i) {
+    // Arif (29 Nov 2026, IDE.md #77): penentuan tujuan & sorotan dipisah agar bisa dipakai juga saat halaman pelajaran
+    // dibuka dari Kuis ulangan dengan ?sumber=<nomor soal> (lihat bukaSumberDariAlamat).
+    function tujuanSumber(q, i) {
       var bagian = !(q.sumberFrasa && q.sumberFrasa.length) && q.sumberBagian;
-      if (!bagian && !(q.sumberFrasa && q.sumberFrasa.length)) return;
+      if (!bagian && !(q.sumberFrasa && q.sumberFrasa.length)) return null;
       var tujuan = bagian ? cariBagian(q.sumberBagian) : cariSumber(q.sumberFrasa[0]);
-      if (!tujuan) return;
+      if (!tujuan) return null;
       if (!tujuan.id) tujuan.id = "sumber-kuis-" + i;
-      var t = el("a", { href: "#" + tujuan.id, class: "kuis-lihat-sumber", text: "Lihat kalimat sumbernya" });
-      if (bagian) { t.textContent = "Lihat bagian: " + q.sumberBagian; t.className += " kuis-lihat-bagian"; }
+      return { tujuan: tujuan, bagian: !!bagian };
+    }
+    function sorotSumber(tujuan, i, bagian) {
+      var tenang = false;
+      try { tenang = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* anggap boleh bergerak */ }
+      tujuan.setAttribute("tabindex", "-1");
+      try { tujuan.scrollIntoView({ block: bagian ? "start" : "center", behavior: tenang ? "auto" : "smooth" }); } catch (e) { tujuan.scrollIntoView(); }
+      try { tujuan.focus({ preventScroll: true }); } catch (e) { tujuan.focus(); }
+      // Sorotan tetap selama kalimat difokus, hilang saat pembaca berpindah (tanpa batas waktu, WCAG 2.2.1).
+      tujuan.classList.add("sumber-disorot");
+      if (!tujuan._sorotDipasang) {
+        tujuan._sorotDipasang = true;
+        tujuan.addEventListener("blur", function (ev) { if (!dalamKembali(ev.relatedTarget)) lepasSorot(); });
+      }
+      pasangKembali(tujuan, i, bagian);
+    }
+    function tautSumber(u, q, i) {
+      var ts = tujuanSumber(q, i);
+      if (!ts) return;
+      var t = el("a", { href: "#" + ts.tujuan.id, class: "kuis-lihat-sumber", text: "Lihat kalimat sumbernya" });
+      if (ts.bagian) { t.textContent = "Lihat bagian: " + q.sumberBagian; t.className += " kuis-lihat-bagian"; }
       t.addEventListener("click", function (e) {
         e.preventDefault();
-        var tenang = false;
-        try { tenang = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* anggap boleh bergerak */ }
-        tujuan.setAttribute("tabindex", "-1");
-        try { tujuan.scrollIntoView({ block: bagian ? "start" : "center", behavior: tenang ? "auto" : "smooth" }); } catch (e) { tujuan.scrollIntoView(); }
-        try { tujuan.focus({ preventScroll: true }); } catch (e) { tujuan.focus(); }
-        // Sorotan tetap selama kalimat difokus, hilang saat pembaca berpindah (tanpa batas waktu, WCAG 2.2.1).
-        tujuan.classList.add("sumber-disorot");
-        if (!tujuan._sorotDipasang) {
-          tujuan._sorotDipasang = true;
-          tujuan.addEventListener("blur", function (ev) { if (!dalamKembali(ev.relatedTarget)) lepasSorot(); });
-        }
-        pasangKembali(tujuan, i, bagian);
+        sorotSumber(ts.tujuan, i, ts.bagian);
       });
       u.appendChild(document.createTextNode(" "));
       u.appendChild(t);
@@ -445,6 +455,14 @@
       hasil.textContent = "Ulangi " + buka.length + " soal yang belum tepat. Soal yang sudah benar dilipat.";
       masukan[buka[0]][0].focus();
     });
+    // #77: buka kalimat/bagian sumber soal ke-i (0-based) tanpa menjawab dulu; false bila soal tidak punya sumber di halaman.
+    if (o.wadahIsi) form.bukaSumber = function (i) {
+      var q = m.kuis[i];
+      var ts = q && tujuanSumber(q, i);
+      if (!ts) return false;
+      sorotSumber(ts.tujuan, i, ts.bagian);
+      return true;
+    };
     return form;
   }
 
@@ -455,8 +473,12 @@
   function pilihSoalUlangan(daftar, acak) {
     return daftar.filter(function (m) { return m.kuis && m.kuis.length; }).map(function (m) {
       var q = m.kuis[Math.min(m.kuis.length - 1, Math.floor(acak() * m.kuis.length))];
+      // Arif (29 Nov 2026, IDE.md #77): bila soal punya kalimat/bagian sumber, tautan "Baca lagi" membawa nomor soalnya
+      // (&sumber=N, 1-based) agar pelajaran langsung membuka kalimat itu.
+      var n = m.kuis.indexOf(q) + 1;
+      var adaSumber = (q.sumberFrasa && q.sumberFrasa.length) || q.sumberBagian;
       return { soal: q.soal, pilihan: q.pilihan, benar: q.benar, jelas: q.jelas,
-        asal: { judul: m.judul, href: "pelajaran.html?m=" + m.id } };
+        asal: { judul: m.judul, href: "pelajaran.html?m=" + m.id + (adaSumber ? "&sumber=" + n : "") } };
     });
   }
   function renderKuisUlangan() {
@@ -470,7 +492,7 @@
       var soal = pilihSoalUlangan(MODUL, Math.random);
       var baru = buatKuis({ kuis: soal }, {
         tanpaJudul: true,
-        pengantar: soal.length + " soal, satu dari kuis setiap pelajaran, dipilih acak. Cocok untuk mengulang setelah selesai belajar. Bila jawaban belum tepat, ada tautan untuk membaca lagi pelajarannya. Tidak dinilai dan tidak disimpan.",
+        pengantar: soal.length + " soal, satu dari kuis setiap pelajaran, dipilih acak. Cocok untuk mengulang setelah selesai belajar. Bila jawaban belum tepat, ada tautan yang langsung membuka kalimat jawabannya di pelajaran. Tidak dinilai dan tidak disimpan.",
         bagus: ". Bagus, inti setiap pelajaran sudah Anda ingat. Coba Ganti soal untuk mengulang dengan soal lain."
       });
       if (form) form.parentNode.replaceChild(baru, form); else wadah.insertBefore(baru, baris);
@@ -1351,6 +1373,20 @@
     try { j.focus({ preventScroll: true }); } catch (e) { j.focus(); }
     return j;
   }
+  // Arif + Nina (29 Nov 2026, IDE.md #77): ?sumber=<nomor soal> dari tautan "Baca lagi" di Kuis ulangan. Hanya angka
+  // 1..jumlah soal pelajaran itu yang dipakai; selain itu (huruf, 0, terlalu besar, soal tanpa sumber) diabaikan dan
+  // pelajaran tampil seperti biasa. Tidak menyimpan apa pun.
+  function nomorSumberAlamat(teks, jumlah) {
+    var t = String(teks == null ? "" : teks);
+    if (!/^[1-9][0-9]?$/.test(t)) return -1;
+    var n = Number(t);
+    return n <= jumlah ? n - 1 : -1;
+  }
+  function bukaSumberDariAlamat(kuis, m) {
+    if (!kuis || !kuis.bukaSumber || location.hash) return false;   // jangkar #judul-latihan-... didahulukan
+    var i = nomorSumberAlamat(new URLSearchParams(location.search).get("sumber"), m.kuis.length);
+    return i >= 0 && kuis.bukaSumber(i);
+  }
   function renderPelajaran() {
     var wadah = document.getElementById("isi-pelajaran");
     if (!wadah) return;
@@ -1366,7 +1402,8 @@
 
     wadah.innerHTML = m.isi; // isi berasal dari file kurikulum kita sendiri
     pasangIstilah(wadah);
-    if (m.kuis && m.kuis.length) wadah.appendChild(buatKuis(m, { wadahIsi: wadah }));
+    var kuisPelajaran = m.kuis && m.kuis.length ? buatKuis(m, { wadahIsi: wadah }) : null;
+    if (kuisPelajaran) wadah.appendChild(kuisPelajaran);
     wadah.appendChild(buatTandaiSelesai(m));
     pasangLatihanUrut(wadah, m);
     pasangLatihanUrutRekening(wadah, m);
@@ -1381,6 +1418,7 @@
     pasangLatihanMilik(wadah, m);
     pasangTautanLembar(wadah);
     gulirJangkarPelajaran(wadah);
+    bukaSumberDariAlamat(kuisPelajaran, m);
 
     var nav = el("nav", { class: "navigasi-pelajaran", "aria-label": "Pelajaran lain" });
     nav.appendChild(idx > 0
