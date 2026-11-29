@@ -430,6 +430,11 @@ tbody tr:hover { background: var(--hover-baris); }
 .kuis-dilipat legend { margin-bottom: 0; }
 .kuis-dilipat .kuis-umpan { margin-top: 6px; }
 .kuis-hasil { font-weight: 700; margin: 14px 0 0; }
+/* Dewi (29 Nov 2026, IDE.md #74): tautan "Lihat kalimat sumbernya" + sorotan garis tepi sebentar pada kalimat
+   pelajaran yang dituju, sampai fokus berpindah. Tanpa kedip dan tanpa animasi; gulir halus diatur JS hanya bila reduced-motion tidak aktif. */
+.kuis-lihat-sumber { font-weight: 600; white-space: nowrap; }
+.sumber-disorot { outline: 3px solid var(--aksen); outline-offset: 4px; border-radius: 4px; }
+.sumber-disorot:focus { outline: 3px solid var(--aksen); }
 
 @media (min-width: 720px) { .kuis { padding: 24px 28px; } }
 /* Latihan urutkan tanggal dividen (Arif + Laras + Dewi, 23 Nov 2026, IDE.md #52). Tanpa animasi. */

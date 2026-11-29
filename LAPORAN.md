@@ -2739,3 +2739,11 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Nina: 3 baris frasa sumber baru di `KUIS_TAMBAHAN`, cek 2f-42 + 4 uji balik; `node tests/cek.mjs` lolos. Dewi: 3 pelajaran + Belajar di 390px gelap & 1280px terang, pengantar "Lima soal singkat", tanpa scroll horizontal & galat JS. Arif: pengantar & kuis ulangan otomatis ikut jumlah soal, tidak perlu diubah. Tegar: hanya teks kuis, tidak ada rahasia. Yoga: push ke main.
 - Kirana + Laras: usulan IDE.md #74 (tautan "Lihat kalimat sumbernya" pada jawaban kuis yang belum tepat); Bima memilihnya untuk Arif + Dewi sesi berikutnya.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+
+### 29 Nov 2026, 10.xx WIB — Bima
+- Tugas prioritas Agenda masih menunggu sumber/jadwal (ANDA & BUAT, BSSR, MBMA dicari lagi Senin 07.xx; DPS AADI diperkirakan 7–8 Des; DES periode II belum terbit). Tim mengerjakan tugas teratas berikutnya: IDE.md #74.
+- Arif + Dewi: kuis pelajaran kini memberi tautan "Lihat kalimat sumbernya" pada jawaban soal ke-4/ke-5 yang belum tepat. Tautan menggulir ke butir/paragraf/kotak rumus yang memuat jawaban, memindah fokus ke sana, dan memberi garis tepi sampai fokus berpindah (tanpa batas waktu; tanpa gerak bila reduced-motion). Kuis ulangan di halaman Belajar tidak berubah (tetap "Baca lagi").
+- Laras + Nina: 16 frasa sumber pindah dari tes ke data soal (`sumberFrasa`), jadi tes & tampilan memakai satu sumber. Nina: cek 2f-39 kini membaca `sumberFrasa`, cek 2f-43 + 6 uji balik baru; uji di peramban 16/16 tautan benar di 390px gelap & 1280px terang, tanpa scroll horizontal & galat JS. Temuan kecil diperbaiki: rumus dividend yield ada di kotak rumus, kini ikut dicari. `node tests/cek.mjs` lolos; PDF modul dibuat ulang (sidik data berubah, isi sama).
+- Tegar: hanya teks & JS lokal, tanpa simpan/kirim, tidak ada rahasia. Yoga: push ke main. Kirana: usulan #75 (tautan "Kembali ke soal"), dipilih Bima untuk Arif + Dewi; Laras menyusul frasa soal 1–3.
+- Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+

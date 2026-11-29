@@ -1254,4 +1254,13 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Dampak bagi pemula: kesalahan langsung tersambung ke kalimat yang perlu dibaca ulang, belajar jadi lebih cepat tanpa menambah teks baru.
 - Aturan: tanpa biaya, hanya JS kecil (ringan di HP murah), gulir halus hanya bila `prefers-reduced-motion` tidak aktif, tautan bisa keyboard dan fokus pindah ke paragraf tujuan, tanpa bahasa ajakan beli/jual, tidak menyimpan apa pun.
 - Usaha: sedang (Arif fitur + pindah frasa ke data soal; Dewi tanda sorotan; Nina cek bahwa setiap `sumberFrasa` ada di isi; Laras memastikan frasa yang dipilih memang kalimat jawaban).
-- Status: dipilih Bima 29 Nov 07.xx untuk sesi berikutnya (Arif + Dewi).
+- Status: dipilih Bima 29 Nov 07.xx; **selesai 29 Nov 10.xx** (Arif + Dewi + Nina). Soal 1–3 menyusul (Laras).
+
+### 75. Tautan "Kembali ke soal" setelah melihat kalimat sumber (Kirana, 29 Nov 2026, 10.xx WIB) — kecil
+- Masalah/peluang: tautan #74 membawa pemula ke kalimat sumber, tetapi untuk kembali ke soal mereka harus menggulir ke bawah sendiri, apalagi di HP (kuis bisa ±2.000px di bawah).
+- Ide: tepat di bawah kalimat yang disorot, tampilkan tautan kecil "Kembali ke soal N" yang memindah fokus ke soal itu; hilang saat fokus berpindah ke tempat lain.
+- Acuan tren: tombol "kembali ke tempat tadi" di pembaca dokumen dan catatan kaki dua arah (footnote backlink) di artikel web.
+- Dampak bagi pemula: alur baca ulang → jawab lagi jadi satu ketukan, tidak tersesat di halaman panjang.
+- Aturan: tanpa biaya, JS kecil, gulir halus hanya bila reduced-motion tidak aktif, bisa keyboard, tidak menyimpan apa pun, tanpa bahasa ajakan beli/jual.
+- Usaha: kecil (Arif + Dewi; Nina cek).
+- Status: dipilih Bima 29 Nov 10.xx untuk sesi berikutnya.

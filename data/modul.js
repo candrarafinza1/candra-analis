@@ -48,7 +48,8 @@ window.MODUL = [
           "Dividennya pasti dibagikan dua kali"
         ],
         "benar": 1,
-        "jelas": "Saat suspensi, saham untuk sementara tidak bisa diperdagangkan, jadi Anda belum bisa menjualnya."
+        "jelas": "Saat suspensi, saham untuk sementara tidak bisa diperdagangkan, jadi Anda belum bisa menjualnya.",
+        "sumberFrasa": ["dihentikan perdagangannya (suspensi)","untuk sementara tidak bisa dijual"]
       },
       {
         "soal": "Di Indonesia, di mana saham emiten diperdagangkan, dan siapa yang mengawasinya?",
@@ -58,7 +59,8 @@ window.MODUL = [
           "Di grup percakapan investor, tanpa pengawas"
         ],
         "benar": 1,
-        "jelas": "Saham emiten diperdagangkan di Bursa Efek Indonesia (BEI) dan diawasi Otoritas Jasa Keuangan (OJK)."
+        "jelas": "Saham emiten diperdagangkan di Bursa Efek Indonesia (BEI) dan diawasi Otoritas Jasa Keuangan (OJK).",
+        "sumberFrasa": ["diperdagangkan di Bursa Efek Indonesia (BEI) dan diawasi Otoritas Jasa Keuangan (OJK)"]
       }
     ],
     isi: `
@@ -123,7 +125,8 @@ window.MODUL = [
           "Keduanya berisi saham yang disarankan untuk dibeli"
         ],
         "benar": 1,
-        "jelas": "ISSI mencakup seluruh saham syariah di BEI, sedangkan JII hanya 30 saham syariah paling likuid (JII70: 70 saham). Masuk indeks bukan berarti saham itu disarankan untuk dibeli."
+        "jelas": "ISSI mencakup seluruh saham syariah di BEI, sedangkan JII hanya 30 saham syariah paling likuid (JII70: 70 saham). Masuk indeks bukan berarti saham itu disarankan untuk dibeli.",
+        "sumberFrasa": ["seluruh saham syariah di BEI","30 saham syariah paling likuid","70 saham syariah paling likuid"]
       },
       {
         "soal": "Selain memilih saham syariah, bagaimana agar cara bertransaksinya juga syariah?",
@@ -133,7 +136,8 @@ window.MODUL = [
           "Memakai sekuritas yang menyediakan Sharia Online Trading System (SOTS)"
         ],
         "benar": 2,
-        "jelas": "SOTS dirancang mengikuti fatwa DSN-MUI, antara lain tidak memakai pembiayaan berbunga (margin) dan tidak melayani transaksi short selling."
+        "jelas": "SOTS dirancang mengikuti fatwa DSN-MUI, antara lain tidak memakai pembiayaan berbunga (margin) dan tidak melayani transaksi short selling.",
+        "sumberFrasa": ["Sharia Online Trading System (SOTS)","fatwa DSN-MUI","tidak memakai pembiayaan berbunga (margin)","tidak melayani transaksi short selling"]
       }
     ],
     isi: `
@@ -227,7 +231,8 @@ window.MODUL = [
           "Nomor identitas tunggal Anda sebagai investor di pasar modal Indonesia"
         ],
         "benar": 2,
-        "jelas": "SID adalah nomor identitas tunggal Anda sebagai investor di pasar modal Indonesia, didapat bersama rekening efek dan RDN."
+        "jelas": "SID adalah nomor identitas tunggal Anda sebagai investor di pasar modal Indonesia, didapat bersama rekening efek dan RDN.",
+        "sumberFrasa": ["nomor identitas tunggal Anda sebagai investor di pasar modal Indonesia"]
       },
       {
         "soal": "Bagaimana memastikan perusahaan sekuritas pilihan Anda resmi?",
@@ -237,7 +242,8 @@ window.MODUL = [
           "Percaya bila iklannya menjanjikan untung tetap"
         ],
         "benar": 0,
-        "jelas": "Sekuritas resmi berizin OJK dan menjadi anggota BEI. Cek nama sekuritas di situs resmi OJK atau daftar anggota bursa di situs BEI."
+        "jelas": "Sekuritas resmi berizin OJK dan menjadi anggota BEI. Cek nama sekuritas di situs resmi OJK atau daftar anggota bursa di situs BEI.",
+        "sumberFrasa": ["Cek nama sekuritas di situs resmi OJK atau daftar anggota bursa di situs BEI","berizin OJK dan menjadi anggota BEI"]
       }
     ],
     isi: `
@@ -309,7 +315,8 @@ window.MODUL = [
           "Harga saham selalu dibulatkan ke ribuan rupiah"
         ],
         "benar": 0,
-        "jelas": "Harga saham tidak bergerak per rupiah, melainkan per fraksi harga. Besarnya fraksi bergantung pada rentang harga saham."
+        "jelas": "Harga saham tidak bergerak per rupiah, melainkan per fraksi harga. Besarnya fraksi bergantung pada rentang harga saham.",
+        "sumberFrasa": ["fraksi harga","Besarnya fraksi bergantung pada rentang harga saham","otomatis menyesuaikan harga yang Anda masukkan"]
       },
       {
         "soal": "Mengapa sering keluar-masuk saham justru bisa menggerus hasil?",
@@ -319,7 +326,8 @@ window.MODUL = [
           "Karena harga saham selalu turun setelah dibeli"
         ],
         "benar": 0,
-        "jelas": "Setiap kali membeli atau menjual, sekuritas mengenakan biaya. Karena ada biaya di kedua sisi, harga harus naik melebihi total biaya dulu sebelum Anda benar-benar untung."
+        "jelas": "Setiap kali membeli atau menjual, sekuritas mengenakan biaya. Karena ada biaya di kedua sisi, harga harus naik melebihi total biaya dulu sebelum Anda benar-benar untung.",
+        "sumberFrasa": ["Setiap kali membeli atau menjual, sekuritas mengenakan biaya","Karena ada biaya di kedua sisi, harga harus naik melebihi total biaya dulu","sering keluar-masuk saham justru menggerus hasil"]
       }
     ],
     isi: `
@@ -384,7 +392,8 @@ window.MODUL = [
           "Harga saham ÷ EPS"
         ],
         "benar": 1,
-        "jelas": "Dividend yield membandingkan dividen setahun dengan harga saham sekarang: dividen per saham ÷ harga saham × 100%."
+        "jelas": "Dividend yield membandingkan dividen setahun dengan harga saham sekarang: dividen per saham ÷ harga saham × 100%.",
+        "sumberFrasa": ["Dividend yield = dividen per saham ÷ harga saham × 100%"]
       },
       {
         "soal": "Apa itu EPS (laba per saham)?",
@@ -394,7 +403,8 @@ window.MODUL = [
           "Harga saham dibagi total ekuitas"
         ],
         "benar": 1,
-        "jelas": "EPS adalah laba bersih dibagi jumlah saham beredar. EPS dipakai untuk menghitung PER: harga saham ÷ EPS."
+        "jelas": "EPS adalah laba bersih dibagi jumlah saham beredar. EPS dipakai untuk menghitung PER: harga saham ÷ EPS.",
+        "sumberFrasa": ["laba bersih dibagi jumlah saham beredar","PER = harga saham ÷ EPS"]
       }
     ],
     isi: `
@@ -469,7 +479,8 @@ window.MODUL = [
           "Harga dinaikkan beramai-ramai, lalu yang mengajak menjual duluan"
         ],
         "benar": 2,
-        "jelas": "Pada pom-pom saham, harga dinaikkan beramai-ramai lalu yang mengajak menjual duluan. Karena itu, waspadai ajakan \"pasti naik\"."
+        "jelas": "Pada pom-pom saham, harga dinaikkan beramai-ramai lalu yang mengajak menjual duluan. Karena itu, waspadai ajakan \"pasti naik\".",
+        "sumberFrasa": ["harga dinaikkan beramai-ramai, lalu yang mengajak menjual duluan"]
       },
       {
         "soal": "Anda sudah menulis alasan membeli sebuah saham. Kapan sebaiknya alasan itu ditinjau?",
@@ -479,7 +490,8 @@ window.MODUL = [
           "Hanya saat ada yang mengajak di media sosial"
         ],
         "benar": 1,
-        "jelas": "Tentukan alasan membeli, tulis, lalu tinjau setiap laporan kuartal. Jika alasannya sudah tidak berlaku, itu sinyal untuk mengevaluasi ulang."
+        "jelas": "Tentukan alasan membeli, tulis, lalu tinjau setiap laporan kuartal. Jika alasannya sudah tidak berlaku, itu sinyal untuk mengevaluasi ulang.",
+        "sumberFrasa": ["Tentukan alasan membeli","tinjau setiap laporan kuartal","Jika alasannya sudah tidak berlaku, itu sinyal untuk mengevaluasi ulang"]
       }
     ],
     isi: `
@@ -544,7 +556,8 @@ window.MODUL = [
           "Dana pesanan hangus bila Anda tidak mendapat saham"
         ],
         "benar": 0,
-        "jelas": "Setelah penjatahan, saham yang didapat bisa lebih sedikit dari pesanan atau tidak ada sama sekali. Dana yang tidak terpakai dikembalikan ke RDN."
+        "jelas": "Setelah penjatahan, saham yang didapat bisa lebih sedikit dari pesanan atau tidak ada sama sekali. Dana yang tidak terpakai dikembalikan ke RDN.",
+        "sumberFrasa": ["lebih sedikit dari yang dipesan, bahkan tidak mendapat sama sekali","Dana yang tidak terpakai dikembalikan ke RDN"]
       },
       {
         "soal": "Apa yang berubah mulai ex date?",
@@ -554,7 +567,8 @@ window.MODUL = [
           "Harga saham selalu naik sebesar dividen"
         ],
         "benar": 1,
-        "jelas": "Ex date adalah hari bursa sesudah cum date. Hak atas dividen sudah tidak ikut lagi bersama saham, sehingga harga sering turun. Besar penurunannya tidak tetap, bisa lebih kecil atau lebih besar daripada dividen."
+        "jelas": "Ex date adalah hari bursa sesudah cum date. Hak atas dividen sudah tidak ikut lagi bersama saham, sehingga harga sering turun. Besar penurunannya tidak tetap, bisa lebih kecil atau lebih besar daripada dividen.",
+        "sumberFrasa": ["tidak lagi berhak atas dividen itu","harga saham sering turun","bisa lebih kecil atau lebih besar daripada dividen"]
       }
     ],
     isi: `
@@ -667,7 +681,8 @@ window.MODUL = [
           "Di iklan perusahaan itu"
         ],
         "benar": 0,
-        "jelas": "Status syariah dicek di Daftar Efek Syariah periode berjalan, karena daftarnya diperbarui berkala."
+        "jelas": "Status syariah dicek di Daftar Efek Syariah periode berjalan, karena daftarnya diperbarui berkala.",
+        "sumberFrasa": ["Cek di Daftar Efek Syariah periode berjalan"]
       },
       {
         "soal": "Setelah menghitung ROE di Bagian B, angka itu dibandingkan dengan apa?",
@@ -677,7 +692,8 @@ window.MODUL = [
           "Dengan jumlah karyawan perusahaan"
         ],
         "benar": 1,
-        "jelas": "ROE dihitung dari laba bersih ÷ ekuitas, lalu dibandingkan dengan dua pesaing tadi agar angkanya punya pembanding."
+        "jelas": "ROE dihitung dari laba bersih ÷ ekuitas, lalu dibandingkan dengan dua pesaing tadi agar angkanya punya pembanding.",
+        "sumberFrasa": ["hitung laba bersih ÷ ekuitas","Bandingkan dengan dua pesaing tadi","Sebutkan dua perusahaan sejenis untuk pembanding"]
       }
     ],
     isi: `

@@ -276,6 +276,48 @@
     ]));
     form.appendChild(hasil);
 
+    // Arif + Dewi (29 Nov 2026, IDE.md #74): jawaban belum tepat diberi tautan "Lihat kalimat sumbernya" bila soal
+    // punya sumberFrasa (frasa pertama = kalimat jawaban, dipilih Laras). Tautan menggulir ke paragraf/butir pelajaran
+    // yang memuat frasa itu, memindah fokus ke sana, dan menandainya dengan garis tepi sampai fokus berpindah. Tanpa gerak bila
+    // reduced-motion. Bila frasa tidak ditemukan di halaman, tautan tidak ditampilkan.
+    function cariSumber(frasa) {
+      var rata = function (x) { return String(x || "").replace(/\s+/g, " "); };
+      var calon = o.wadahIsi.querySelectorAll("p, li, td, th, dd, dt, blockquote, figcaption, .kotak-rumus, h2, h3, h4");
+      for (var k = 0; k < calon.length; k++) {
+        var c = calon[k];
+        if (c.closest(".kuis, .tandai-selesai")) continue;
+        if (rata(c.textContent).indexOf(frasa) < 0) continue;
+        var anak = c.querySelectorAll("p, li, td, th, dd, dt, blockquote");
+        var lebihKecil = false;
+        for (var a = 0; a < anak.length; a++) if (rata(anak[a].textContent).indexOf(frasa) >= 0) { lebihKecil = true; break; }
+        if (!lebihKecil) return c;
+      }
+      return null;
+    }
+    function tautSumber(u, q, i) {
+      if (!q.sumberFrasa || !q.sumberFrasa.length) return;
+      var tujuan = cariSumber(q.sumberFrasa[0]);
+      if (!tujuan) return;
+      if (!tujuan.id) tujuan.id = "sumber-kuis-" + i;
+      var t = el("a", { href: "#" + tujuan.id, class: "kuis-lihat-sumber", text: "Lihat kalimat sumbernya" });
+      t.addEventListener("click", function (e) {
+        e.preventDefault();
+        var tenang = false;
+        try { tenang = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* anggap boleh bergerak */ }
+        tujuan.setAttribute("tabindex", "-1");
+        try { tujuan.scrollIntoView({ block: "center", behavior: tenang ? "auto" : "smooth" }); } catch (e) { tujuan.scrollIntoView(); }
+        try { tujuan.focus({ preventScroll: true }); } catch (e) { tujuan.focus(); }
+        // Sorotan tetap selama kalimat difokus, hilang saat pembaca berpindah (tanpa batas waktu, WCAG 2.2.1).
+        tujuan.classList.add("sumber-disorot");
+        if (!tujuan._sorotDipasang) {
+          tujuan._sorotDipasang = true;
+          tujuan.addEventListener("blur", function () { tujuan.classList.remove("sumber-disorot"); });
+        }
+      });
+      u.appendChild(document.createTextNode(" "));
+      u.appendChild(t);
+    }
+
     function lipat(i, ya) {
       dilipat[i] = ya;
       soalFs[i].className = ya ? "kuis-soal kuis-dilipat" : "kuis-soal";
@@ -297,6 +339,7 @@
         u.className = "kuis-umpan " + (tepat ? "kuis-tepat" : "kuis-salah");
         u.textContent = (tepat ? "✓ Benar. " : "✗ Belum tepat. Jawaban: " + q.pilihan[q.benar] + ". ") + q.jelas;
         if (!tepat && q.asal) { u.appendChild(document.createTextNode(" ")); u.appendChild(el("a", { href: q.asal.href, text: "Baca lagi: " + q.asal.judul })); }
+        if (!tepat && !q.asal && o.wadahIsi) tautSumber(u, q, i);
       });
       hasil.textContent = benar + " dari " + m.kuis.length + " benar" +
         (kosong ? " (" + kosong + " soal belum dijawab)." : benar === m.kuis.length ? (o.bagus || ". Bagus, Anda siap ke pelajaran berikutnya.") : ". Baca lagi bagian yang belum tepat, lalu coba ulangi.");
@@ -1251,7 +1294,7 @@
 
     wadah.innerHTML = m.isi; // isi berasal dari file kurikulum kita sendiri
     pasangIstilah(wadah);
-    if (m.kuis && m.kuis.length) wadah.appendChild(buatKuis(m));
+    if (m.kuis && m.kuis.length) wadah.appendChild(buatKuis(m, { wadahIsi: wadah }));
     wadah.appendChild(buatTandaiSelesai(m));
     pasangLatihanUrut(wadah, m);
     pasangLatihanUrutRekening(wadah, m);
