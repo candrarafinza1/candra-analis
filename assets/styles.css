@@ -416,6 +416,9 @@ tbody tr:hover { background: var(--hover-baris); }
 .kuis-pengantar { color: var(--tinta-2); font-size: .95rem; }
 .kuis-soal { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
 .kuis-soal legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+/* Dewi (29 Nov 2026, IDE.md #78): "Dari pelajaran: <judul>" di Kuis ulangan, kecil & tenang di bawah judul soal. */
+.kuis-asal { margin: -4px 0 8px; color: var(--tinta-2); font-size: .85rem; overflow-wrap: anywhere; }
+.kuis-dilipat .kuis-asal { margin: 2px 0 0; }
 .kuis-pilihan { display: flex; align-items: flex-start; gap: 10px; }
 .kuis-pilihan input { width: 20px; height: 20px; margin: 12px 0 0; flex: none; accent-color: var(--aksen); }
 .kuis-pilihan label { flex: 1; min-height: 44px; padding: 10px 0; cursor: pointer; overflow-wrap: anywhere; }

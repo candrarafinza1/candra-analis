@@ -253,8 +253,13 @@
     var umpan = [], soalFs = [], wadahPilihan = [], masukan = [], dilipat = [], salahTerakhir = [], tepatTerakhir = [];
     m.kuis.forEach(function (q, i) {
       // Dewi & Nina (18 Nov 08.xx, WCAG 3.3.1): umpan per soal (mis. "Belum dijawab.") terhubung ke kelompok soalnya.
-      var fs = el("fieldset", { class: "kuis-soal", "aria-describedby": "kuis-umpan-" + i, id: "kuis-soal-" + i });
+      // Arif + Dewi (29 Nov 2026, IDE.md #78): soal Kuis ulangan (punya asal) diberi teks kecil "Dari pelajaran: <judul>"
+      // tepat di bawah judul soal. Teks biasa (bukan tautan, tidak menambah langkah Tab) dan dibaca pembaca layar sebagai
+      // bagian soal lewat aria-describedby. Kuis di halaman pelajaran (tanpa asal) tidak berubah.
+      var idAsal = "kuis-asal-" + i;
+      var fs = el("fieldset", { class: "kuis-soal", "aria-describedby": (q.asal ? idAsal + " " : "") + "kuis-umpan-" + i, id: "kuis-soal-" + i });
       fs.appendChild(el("legend", { text: (i + 1) + ". " + q.soal }));
+      if (q.asal) fs.appendChild(el("p", { class: "kuis-asal", id: idAsal, text: "Dari pelajaran: " + q.asal.judul }));
       wadahPilihan[i] = []; masukan[i] = []; dilipat[i] = false;
       q.pilihan.forEach(function (p, j) {
         var idIn = "kuis-" + i + "-" + j;

@@ -218,6 +218,28 @@ ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => M
     [js.replace("var t = String(teks == null", "try { sessionStorage.x = teks; } catch (e) {} var t = String(teks == null"), "tanpa menyimpan"]
   ]) ok(rusak !== js && cek46(rusak).some((x) => x.includes(pesan)), `uji balik 2f-46: "${pesan}" harus tertangkap`);
 }
+// Nina (29 Nov 17.xx, cek 2f-47, IDE.md #78): di Kuis ulangan setiap soal punya teks "Dari pelajaran: <judul>" di bawah
+// judulnya: teks biasa (bukan tautan), terhubung ke fieldset lewat aria-describedby; kuis halaman pelajaran (tanpa asal) tetap.
+{
+  const cek47 = (js) => {
+    const salah = [];
+    if (!/fs\.appendChild\(el\("legend"[^\n]*\n\s*if \(q\.asal\) fs\.appendChild\(el\("p", \{ class: "kuis-asal", id: idAsal, text: "Dari pelajaran: " \+ q\.asal\.judul \}\)\);/.test(js))
+      salah.push("teks Dari pelajaran harus tepat di bawah judul soal, sebagai <p> biasa");
+    if (!/"aria-describedby": \(q\.asal \? idAsal \+ " " : ""\) \+ "kuis-umpan-" \+ i/.test(js)) salah.push("harus terhubung lewat aria-describedby");
+    if (/el\("a", \{[^}]*"Dari pelajaran/.test(js)) salah.push("bukan tautan");
+    if (!/class: "kuis-asal", id: idAsal/.test(js) || !/if \(q\.asal\) fs\.appendChild/.test(js)) salah.push("hanya untuk soal yang punya asal");
+    return salah;
+  };
+  const js = readFileSync("assets/app.js", "utf8");
+  const s47 = cek47(js);
+  ok(!s47.length, "2f-47: " + s47.join("; "));
+  ok(/\.kuis-asal \{[^}]*font-size/.test(readFileSync("assets/styles.css", "utf8")), "2f-47: gaya .kuis-asal ada");
+  for (const [rusak, pesan] of [
+    [js.replace('if (q.asal) fs.appendChild(el("p", { class: "kuis-asal"', 'fs.appendChild(el("p", { class: "kuis-asal"'), "punya asal"],
+    [js.replace('"aria-describedby": (q.asal ? idAsal + " " : "") + "kuis-umpan-" + i', '"aria-describedby": "kuis-umpan-" + i'), "aria-describedby"],
+    [js.replace('fs.appendChild(el("p", { class: "kuis-asal", id: idAsal, text: "Dari pelajaran: " + q.asal.judul }));', 'fs.appendChild(el("a", { class: "kuis-asal", id: idAsal, href: q.asal.href, text: "Dari pelajaran: " + q.asal.judul }));'), "<p> biasa"]
+  ]) ok(rusak !== js && cek47(rusak).some((x) => x.includes(pesan)), `uji balik 2f-47: "${pesan}" harus tertangkap`);
+}
 // Nina (29 Nov 07.xx, cek 2f-42): kini kedelapan pelajaran 5 soal
 ok(MODUL.length === 8 && MODUL.every((m) => m.kuis.length === 5), "2f-42: kedelapan pelajaran masing-masing 5 soal");
 {
@@ -1785,7 +1807,7 @@ ok(!cekLaba9b({ laba9b: { 2025: 90, 2026: 100 }, sumber: [] }), "cek laba9b tida
   ok(sKuis.length === 0, `kuis (DOM tiruan): ${sKuis.join("; ")}`);
   const rusakKuis = [
     ['u.textContent = "Belum dijawab.";', 'u.textContent = "";', '"Belum dijawab."'],
-    ['class: "kuis-soal", "aria-describedby": "kuis-umpan-" + i', 'class: "kuis-soal"', "dirujuk aria-describedby"],
+    ['class: "kuis-soal", "aria-describedby": (q.asal ? idAsal + " " : "") + "kuis-umpan-" + i', 'class: "kuis-soal"', "dirujuk aria-describedby"],  // Nina 29 Nov 17.xx: disesuaikan #78
     ["Number(pilih.value) === q.benar", "Number(pilih.value) !== q.benar", "jawaban benar harus ✓"],
     ['"✗ Belum tepat. Jawaban: " + q.pilihan[q.benar] + ". "', '"✗ Belum tepat. "', "jawaban salah harus ✗ + jawaban benar"],
     ['"kuis-umpan " + (tepat ? "kuis-tepat" : "kuis-salah")', '"kuis-umpan kuis-salah"', "kelas kuis-tepat"],

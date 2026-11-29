@@ -2778,3 +2778,11 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Dewi: tangkapan 390px gelap & 1280px terang rapi (judul bagian tersorot di atas, "Kembali ke soal 2" di akhir bagian). Tegar: hanya JS lokal, parameter divalidasi angka, tanpa simpan/kirim, tidak ada rahasia. Yoga: push ke main.
 - Kirana + Laras: usulan #78 (nama pelajaran asal di bawah setiap soal Kuis ulangan), dipilih Bima untuk Arif + Dewi + Nina sesi 17.xx.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+
+### 29 Nov 2026, 17.xx WIB — Bima
+- Tugas prioritas Agenda masih menunggu sumber/jadwal (ANDA & BUAT, BSSR, MBMA Senin 07.xx; DPS AADI diperkirakan 7–8 Des; DES periode II belum terbit); rutin Agenda hanya 07.xx/13.xx. Tim mengerjakan tugas teratas berikutnya: IDE.md #78.
+- Arif: #78 selesai. Setiap soal di "Kuis ulangan: semua pelajaran" kini punya teks kecil "Dari pelajaran: <judul>" tepat di bawah judul soal. Teks biasa (bukan tautan, tidak menambah langkah Tab), dibaca pembaca layar sebagai bagian soal lewat aria-describedby. Kuis di halaman pelajaran tidak berubah. Tidak menyimpan apa pun.
+- Nina: cek 2f-47 + 3 uji balik baru; satu uji balik lama (umpan dirujuk aria-describedby) disesuaikan ke bentuk kode baru. Uji peramban: 8/8 soal punya teks asal yang terhubung ke fieldset, 0 tautan di dalamnya, halaman pelajaran 0 teks asal; tanpa scroll horizontal & galat JS di 390px gelap & 1280px terang. `node tests/cek.mjs` lolos. Kurikulum tidak berubah → PDF tidak dibuat ulang.
+- Dewi: gaya `.kuis-asal` (0,85rem, warna tinta-2); tangkapan 390px gelap & 1280px terang rapi, judul pelajaran panjang pindah baris dengan wajar. Tegar: hanya teks & JS lokal, tidak ada rahasia. Yoga: push ke main.
+- Kirana + Laras: usulan #79 (hasil Kuis ulangan menyebut pelajaran yang belum tepat), dipilih Bima untuk Arif + Laras + Nina sesi 18.xx.
+- Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).

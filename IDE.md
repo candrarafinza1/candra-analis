@@ -1290,4 +1290,13 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Dampak bagi pemula: tahu topik yang sedang diulang, dan bisa melihat pelajaran mana yang paling sering belum tepat.
 - Aturan: tanpa biaya, teks saja tanpa animasi, tidak menyimpan apa pun, dibaca pembaca layar sebagai bagian soal (aria-describedby), tanpa bahasa ajakan beli/jual.
 - Usaha: kecil (Arif + Dewi; Nina cek + uji balik; Dewi 390/1280px).
-- Status: diusulkan Kirana 29 Nov 16.xx; dipilih Bima 29 Nov 16.xx untuk Arif + Dewi + Nina, sesi 17.xx.
+- Status: diusulkan Kirana 29 Nov 16.xx; dipilih Bima 29 Nov 16.xx untuk Arif + Dewi + Nina, sesi 17.xx; **selesai 29 Nov 17.xx** (teks `.kuis-asal` di bawah judul soal, aria-describedby, kuis pelajaran tetap; cek 2f-47).
+
+### 79. Kuis ulangan: hasil menyebut pelajaran yang belum tepat (Kirana + Laras, 29 Nov 2026, 17.xx WIB) ★ paling berdampak — kecil
+- Masalah/peluang: setelah "Periksa jawaban" di Kuis ulangan, kalimat hasil hanya "5 dari 8 benar. Baca lagi bagian yang belum tepat". Pemula harus menggulir ke atas soal demi soal untuk tahu pelajaran mana yang perlu diulang.
+- Ide: bila ada jawaban belum tepat, kalimat hasil ditambah "Belum tepat di: <judul pelajaran>, <judul pelajaran>." (teks biasa, urut sesuai soal, memakai judul yang sama dengan teks "Dari pelajaran" #78). Kuis halaman pelajaran tidak berubah.
+- Acuan tren: ringkasan "topik yang perlu diulang" di akhir latihan campuran aplikasi belajar.
+- Dampak bagi pemula: langsung tahu pelajaran mana yang perlu dibaca lagi, tanpa menggulir.
+- Aturan: tanpa biaya, teks saja tanpa animasi, tidak menyimpan apa pun, ikut diumumkan wilayah hasil (role=status) yang sudah ada, tanpa bahasa ajakan beli/jual.
+- Usaha: kecil (Arif + Laras; Nina cek + uji balik; Dewi 390/1280px).
+- Status: diusulkan Kirana 29 Nov 17.xx; dipilih Bima 29 Nov 17.xx untuk Arif + Laras + Nina, sesi 18.xx.
