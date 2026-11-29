@@ -133,7 +133,7 @@ ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => M
   const cek44 = (js) => {
     const salah = [];
     const f = js.slice(js.indexOf("var kembaliTaut"), js.indexOf("function lipat("));
-    if (!(js.indexOf("var kembaliTaut") > 0 && /"Kembali ke soal " \+ \(i \+ 1\)/.test(f) && /pasangKembali\(tujuan, i\);/.test(js)))
+    if (!(js.indexOf("var kembaliTaut") > 0 && /"Kembali ke soal " \+ \(i \+ 1\)/.test(f) && /pasangKembali\(tujuan, i(, bagian)?\);/.test(js)))
       salah.push("tautan Kembali ke soal N harus dipasang setelah kalimat sumber dibuka");
     if (!(/prefers-reduced-motion: reduce/.test(f) && /behavior: tenang \? "auto" : "smooth"/.test(f))) salah.push("gulir balik wajib menghormati reduced-motion");
     if (!/tuju\.focus\(/.test(f)) salah.push("fokus wajib pindah balik ke soal");
@@ -148,12 +148,39 @@ ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => M
   const f0 = js.indexOf("var kembaliTaut");
   const ganti = (a, b) => js.slice(0, f0) + js.slice(f0).replace(a, b);
   for (const [rusak, pesan] of [
-    [js.replace("pasangKembali(tujuan, i);", ""), "harus dipasang"],
+    [js.replace("pasangKembali(tujuan, i, bagian);", ""), "harus dipasang"],
     [ganti('behavior: tenang ? "auto" : "smooth"', 'behavior: "smooth"'), "reduced-motion"],
     [ganti("if (tuju) { try { tuju.focus({ preventScroll: true }); } catch (e) { tuju.focus(); } }", ""), "fokus wajib"],
     [ganti('addEventListener("focusin"', 'addEventListener("klik"'), "hilang saat fokus"],
     [ganti("var sorotAktif = null", "setTimeout(function () {}, 5000); var sorotAktif = null"), "batas waktu"]
   ]) ok(cek44(rusak).some((x) => x.includes(pesan)), `uji balik 2f-44: "${pesan}" harus tertangkap`);
+}
+// Nina + Laras (29 Nov 15.xx, cek 2f-45, IDE.md #76): sumberBagian harus sama persis dengan judul h2/h3/h4 di isi pelajaran,
+// hanya dipakai bila soal tidak punya sumberFrasa, dan tautan "Lihat bagian: <judul>" memakai alur tautSumber yang sama.
+{
+  const cek45 = (modul, js) => {
+    const salah = [];
+    for (const m of modul) m.kuis.forEach((q, i) => {
+      if (q.sumberBagian === undefined) return;
+      const judul = [...m.isi.matchAll(/<h([2-4])[^>]*>([\s\S]*?)<\/h\1>/g)].map((x) => x[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
+      if (!judul.includes(q.sumberBagian)) salah.push(`${m.id} soal ${i + 1}: judul "${q.sumberBagian}" tidak ada di isi`);
+      if (q.sumberFrasa && q.sumberFrasa.length) salah.push(`${m.id} soal ${i + 1}: pilih sumberFrasa atau sumberBagian, bukan keduanya`);
+    });
+    if (!(/"Lihat bagian: " \+ q\.sumberBagian/.test(js) && /function cariBagian\(/.test(js) && /cariBagian\(q\.sumberBagian\)/.test(js)))
+      salah.push("tautan Lihat bagian harus dipasang lewat tautSumber");
+    return salah;
+  };
+  const js = readFileSync("assets/app.js", "utf8");
+  const s45 = cek45(MODUL, js);
+  ok(!s45.length, "2f-45: " + s45.join("; "));
+  ok(MODUL.every((m) => m.kuis.slice(0, 3).every((q) => (q.sumberFrasa && q.sumberFrasa.length) || q.sumberBagian)),
+    "2f-45: semua soal 1-3 punya tautan sumber (sumberFrasa atau sumberBagian)");
+  const salin = (ubah) => MODUL.map((m) => ({ ...m, kuis: m.kuis.map((q) => ubah({ ...q })) }));
+  for (const [modul, jsRusak, pesan] of [
+    [salin((q) => (q.sumberBagian ? { ...q, sumberBagian: "Tiga cara saham memberi hasil" } : q)), js, "tidak ada di isi"],
+    [salin((q) => (q.sumberBagian ? { ...q, sumberFrasa: ["Dividen"] } : q)), js, "bukan keduanya"],
+    [MODUL, js.replace('"Lihat bagian: " + q.sumberBagian', '"Baca lagi"'), "harus dipasang"]
+  ]) ok(cek45(modul, jsRusak).some((x) => x.includes(pesan)), `uji balik 2f-45: "${pesan}" harus tertangkap`);
 }
 // Nina (29 Nov 07.xx, cek 2f-42): kini kedelapan pelajaran 5 soal
 ok(MODUL.length === 8 && MODUL.every((m) => m.kuis.length === 5), "2f-42: kedelapan pelajaran masing-masing 5 soal");

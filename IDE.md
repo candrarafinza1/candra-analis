@@ -1272,4 +1272,13 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Dampak bagi pemula: semua soal punya jalan pintas ke bahan bacaannya, tanpa menambah teks pelajaran.
 - Aturan: tanpa biaya, JS kecil memakai komponen yang sudah ada, gulir halus hanya bila reduced-motion tidak aktif, bisa keyboard, tidak menyimpan apa pun, tanpa bahasa ajakan beli/jual.
 - Usaha: kecil (Laras memilih judul; Arif memperluas `cariSumber`; Nina cek judul ada di isi).
-- Status: dipilih Bima 29 Nov 13.xx; dikerjakan setelah Laras selesai mengisi `sumberFrasa` soal 1–3 (agar daftar soal tanpa tautan sudah lengkap). **29 Nov 14.xx:** pengisian selesai; dari 24 soal 1–3 hanya satu yang jawabannya tersebar (Apa itu saham? soal 2, "dua cara memberi hasil"), jadi #76 cukup untuk satu soal itu.
+- Status: dipilih Bima 29 Nov 13.xx; dikerjakan setelah Laras selesai mengisi `sumberFrasa` soal 1–3 (agar daftar soal tanpa tautan sudah lengkap). **29 Nov 14.xx:** pengisian selesai; dari 24 soal 1–3 hanya satu yang jawabannya tersebar (Apa itu saham? soal 2, "dua cara memberi hasil"), jadi #76 cukup untuk satu soal itu. **Selesai 29 Nov 15.xx** (Arif + Laras; Nina cek 2f-45 + 3 uji balik; Dewi 390px gelap & 1280px terang): Apa itu saham? soal 2 kini bertautan "Lihat bagian: Dua cara saham memberi hasil"; judul bagian disorot, "Kembali ke soal 2" dipasang di akhir bagian (setelah kedua butir). Kini 24 dari 24 soal 1–3 punya tautan sumber.
+
+### 77. Kuis ulangan: "Baca lagi" langsung membuka kalimat sumber di pelajaran (Kirana + Laras, 29 Nov 2026, 15.xx WIB) ★ paling berdampak — kecil
+- Masalah/peluang: di "Kuis ulangan: semua pelajaran" (#71), jawaban yang belum tepat hanya diberi tautan "Baca lagi: <judul pelajaran>" yang membuka awal pelajaran. Pemula harus mencari sendiri kalimat jawabannya, padahal kini semua soal sudah punya `sumberFrasa` atau `sumberBagian` (#74–#76).
+- Ide: tautan "Baca lagi" membawa nomor soal di alamat (mis. `pelajaran.html?m=apa-itu-saham&sumber=2`). Saat halaman pelajaran dibuka dengan parameter itu, kalimat/bagian sumber langsung digulir, difokus, dan disorot dengan perilaku #74 (tanpa gerak bila reduced-motion). Tanpa parameter, pelajaran tampil seperti biasa.
+- Acuan tren: tautan "lompat ke penjelasan" di aplikasi latihan soal dan tautan teks-sorot (#:~:text=) di peramban modern.
+- Dampak bagi pemula: dari kuis ulangan, satu ketukan sampai ke kalimat yang perlu dibaca ulang.
+- Aturan: tanpa biaya, JS kecil memakai `cariSumber`/`cariBagian` yang sudah ada, tidak menyimpan apa pun, bisa keyboard, tanpa bahasa ajakan beli/jual. Nomor soal di alamat divalidasi (angka dalam rentang), selain itu diabaikan.
+- Usaha: kecil (Arif; Nina cek + uji balik parameter salah; Dewi 390/1280px).
+- Status: dipilih Bima 29 Nov 15.xx untuk Arif + Dewi + Nina, sesi 16.xx.

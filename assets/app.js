@@ -294,18 +294,28 @@
       }
       return null;
     }
+    // Arif + Laras (29 Nov 2026, IDE.md #76): soal yang jawabannya tersebar di beberapa butir memakai sumberBagian
+    // (judul h2/h3 pelajaran, harus sama persis). Tautannya "Lihat bagian: <judul>", menuju judul itu; tautan
+    // "Kembali ke soal N" dipasang di akhir bagian (sebelum judul berikutnya) agar semua butir terbaca dulu.
+    function cariBagian(judul) {
+      var h = o.wadahIsi.querySelectorAll("h2, h3, h4");
+      for (var k = 0; k < h.length; k++) if (String(h[k].textContent).replace(/\s+/g, " ").trim() === judul) return h[k];
+      return null;
+    }
     function tautSumber(u, q, i) {
-      if (!q.sumberFrasa || !q.sumberFrasa.length) return;
-      var tujuan = cariSumber(q.sumberFrasa[0]);
+      var bagian = !(q.sumberFrasa && q.sumberFrasa.length) && q.sumberBagian;
+      if (!bagian && !(q.sumberFrasa && q.sumberFrasa.length)) return;
+      var tujuan = bagian ? cariBagian(q.sumberBagian) : cariSumber(q.sumberFrasa[0]);
       if (!tujuan) return;
       if (!tujuan.id) tujuan.id = "sumber-kuis-" + i;
       var t = el("a", { href: "#" + tujuan.id, class: "kuis-lihat-sumber", text: "Lihat kalimat sumbernya" });
+      if (bagian) { t.textContent = "Lihat bagian: " + q.sumberBagian; t.className += " kuis-lihat-bagian"; }
       t.addEventListener("click", function (e) {
         e.preventDefault();
         var tenang = false;
         try { tenang = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* anggap boleh bergerak */ }
         tujuan.setAttribute("tabindex", "-1");
-        try { tujuan.scrollIntoView({ block: "center", behavior: tenang ? "auto" : "smooth" }); } catch (e) { tujuan.scrollIntoView(); }
+        try { tujuan.scrollIntoView({ block: bagian ? "start" : "center", behavior: tenang ? "auto" : "smooth" }); } catch (e) { tujuan.scrollIntoView(); }
         try { tujuan.focus({ preventScroll: true }); } catch (e) { tujuan.focus(); }
         // Sorotan tetap selama kalimat difokus, hilang saat pembaca berpindah (tanpa batas waktu, WCAG 2.2.1).
         tujuan.classList.add("sumber-disorot");
@@ -313,7 +323,7 @@
           tujuan._sorotDipasang = true;
           tujuan.addEventListener("blur", function (ev) { if (!dalamKembali(ev.relatedTarget)) lepasSorot(); });
         }
-        pasangKembali(tujuan, i);
+        pasangKembali(tujuan, i, bagian);
       });
       u.appendChild(document.createTextNode(" "));
       u.appendChild(t);
@@ -324,32 +334,47 @@
     // reduced-motion). Hilang bersama sorotan saat fokus berpindah ke tempat lain (selain kalimat itu dan tautan ini).
     var kembaliTaut = el("a", { href: "#", class: "kuis-kembali-soal-taut" });
     var kembali = el("div", { class: "kuis-kembali-soal" }, [kembaliTaut]);
-    var sorotAktif = null, soalAktif = -1;
+    var sorotAktif = null, soalAktif = -1, isiBagian = [];   // isiBagian: butir di bawah judul (mode #76)
     // Fokus yang lepas ke halaman kosong (relatedTarget null, mis. Safari tidak memfokus tautan saat diklik, atau pindah
     // tab) tidak menghapus tautan; yang menghapus hanya fokus yang benar-benar pindah ke elemen lain (focusin di bawah).
     // Fokus yang pindah ke tombol istilah di dalam kalimat itu sendiri juga tidak menghapusnya (Nina, 29 Nov 13.xx:
     // tanpa ini, pengguna keyboard tidak bisa mencapai tautan kembali bila kalimatnya memuat istilah).
-    function dalamKembali(x) { return !x || kembali.contains(x) || !!(sorotAktif && sorotAktif.contains(x)); }
+    // Mode bagian (#76): fokus ke tombol istilah di butir-butir bagian itu juga tidak menghapus tautan.
+    function dalamSorot(x) {
+      if (!sorotAktif || !x) return false;
+      if (sorotAktif.contains(x)) return true;
+      for (var b = 0; b < isiBagian.length; b++) if (isiBagian[b].contains(x)) return true;
+      return false;
+    }
+    function dalamKembali(x) { return !x || kembali.contains(x) || dalamSorot(x); }
     var pantauFokus = false;   // pendengar dipasang saat tautan pertama kali dipakai
     function pasangPantauFokus() {
       if (pantauFokus) return; pantauFokus = true;
       (form.ownerDocument || document).addEventListener("focusin", function (ev) {
-        if (sorotAktif && !sorotAktif.contains(ev.target) && !kembali.contains(ev.target)) lepasSorot();
+        if (sorotAktif && !dalamSorot(ev.target) && !kembali.contains(ev.target)) lepasSorot();
       });
     }
     function lepasSorot() {
       if (sorotAktif) sorotAktif.classList.remove("sumber-disorot");
       if (kembali.parentNode) kembali.parentNode.removeChild(kembali);
-      sorotAktif = null; soalAktif = -1;
+      sorotAktif = null; soalAktif = -1; isiBagian = [];
     }
-    function pasangKembali(tujuan, i) {
+    function pasangKembali(tujuan, i, bagian) {
       if (sorotAktif && sorotAktif !== tujuan) sorotAktif.classList.remove("sumber-disorot");
-      sorotAktif = tujuan; soalAktif = i;
+      sorotAktif = tujuan; soalAktif = i; isiBagian = [];
       pasangPantauFokus();
       kembaliTaut.textContent = "Kembali ke soal " + (i + 1);
       kembaliTaut.setAttribute("href", "#" + soalFs[i].id);
       // Butir daftar/sel tabel: tautan masuk ke dalamnya (HTML tetap sah); selain itu tepat setelah kalimat.
-      if (/^(LI|TD|TH|DD|DT)$/.test(tujuan.tagName)) tujuan.appendChild(kembali);
+      if (bagian) {
+        // Akhir bagian: lewati saudara sampai judul setingkat/lebih tinggi berikutnya.
+        var akhir = tujuan, tingkat = Number(tujuan.tagName.slice(1));
+        for (var n = tujuan.nextElementSibling; n; n = n.nextElementSibling) {
+          if (/^H[2-4]$/.test(n.tagName) && Number(n.tagName.slice(1)) <= tingkat) break;
+          if (n !== kembali) { akhir = n; isiBagian.push(n); }
+        }
+        akhir.parentNode.insertBefore(kembali, akhir.nextSibling);
+      } else if (/^(LI|TD|TH|DD|DT)$/.test(tujuan.tagName)) tujuan.appendChild(kembali);
       else tujuan.parentNode.insertBefore(kembali, tujuan.nextSibling);
     }
     kembaliTaut.addEventListener("blur", function (ev) { if (!dalamKembali(ev.relatedTarget)) lepasSorot(); });

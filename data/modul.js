@@ -29,7 +29,8 @@ window.MODUL = [
           "Gaji dan tunjangan"
         ],
         "benar": 0,
-        "jelas": "Hasil saham datang dari selisih harga jual dengan harga beli, dan dari dividen bila dibagikan. Keduanya tidak dijamin."
+        "jelas": "Hasil saham datang dari selisih harga jual dengan harga beli, dan dari dividen bila dibagikan. Keduanya tidak dijamin.",
+        "sumberBagian": "Dua cara saham memberi hasil"
       },
       {
         "soal": "Uang seperti apa yang sebaiknya dipakai untuk membeli saham?",

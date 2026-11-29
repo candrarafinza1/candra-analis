@@ -2762,3 +2762,11 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Nina: `node tests/cek.mjs` lolos (2f-39 memeriksa semua frasa ada di isi); uji peramban 30/30 tautan "Lihat kalimat sumbernya" + "Kembali ke soal N" benar di 390px gelap & 1280px terang, tanpa scroll horizontal & galat JS. Dewi: tampilan tidak berubah selain tautan yang sudah ada. Tegar: hanya data teks, tidak ada rahasia. Yoga: push ke main.
 - Berikutnya: Arif + Laras + Nina mengerjakan IDE.md #76 (tautan "Lihat bagian: <judul>") sesi 15.xx.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+
+### 29 Nov 2026, 15.xx WIB — Bima
+- Tugas prioritas Agenda masih menunggu sumber/jadwal (ANDA & BUAT, BSSR, MBMA Senin 07.xx; DPS AADI diperkirakan 7–8 Des; DES periode II belum terbit); rutin Agenda hanya 07.xx/13.xx. Tim mengerjakan tugas teratas berikutnya: IDE.md #76.
+- Arif + Laras: #76 selesai. Field `sumberBagian` (judul bagian pelajaran) untuk soal yang jawabannya tersebar; Apa itu saham? soal 2 kini bertautan "Lihat bagian: Dua cara saham memberi hasil". Judul disorot & difokus, "Kembali ke soal 2" dipasang di akhir bagian (setelah kedua butir); fokus ke tombol istilah di butir bagian tidak menghapus tautan. Kini 24 dari 24 soal 1–3 punya tautan sumber.
+- Nina: cek 2f-45 (judul harus ada persis di isi, tidak boleh bersama `sumberFrasa`, semua soal 1–3 bertautan) + 3 uji balik; regex 2f-44 disesuaikan. Uji peramban: tautan bagian, Tab sampai "Kembali ke soal 2", Enter kembali ke soal, tautan hilang — benar di 390px gelap & 1280px terang; 10/10 tautan sumber di dua pelajaran tetap benar; tanpa scroll horizontal & galat JS. `node tests/cek.mjs` lolos; PDF modul dibuat ulang.
+- Dewi: judul tujuan diberi jarak 16px dari tepi atas; tautan "Lihat bagian" boleh pindah baris agar tidak mepet di 390px. Tegar: hanya teks & JS lokal, tidak ada rahasia. Yoga: push ke main.
+- Kirana + Laras: usulan #77 (Kuis ulangan: "Baca lagi" langsung membuka kalimat sumber), dipilih Bima untuk Arif + Dewi + Nina sesi 16.xx.
+- Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
