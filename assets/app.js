@@ -437,12 +437,15 @@
           judulSalah.length ? "." + kalimatSalah + " Baca lagi pelajaran itu, lalu coba ulangi." : ". Baca lagi bagian yang belum tepat, lalu coba ulangi.");
       ulang.hidden = false;
       ulangSalah.hidden = salahTerakhir.length === 0;
+      // Arif (29 Nov 2026, IDE.md #80): Kuis ulangan diberi tahu asal soal yang belum tepat (urut soal) untuk tombol latihan terarah.
+      if (o.setelahPeriksa) o.setelahPeriksa(salahTerakhir.filter(function (i) { return m.kuis[i].asal; }).map(function (i) { return m.kuis[i].asal; }));
     });
     ulang.addEventListener("click", function () {
       form.reset();
       m.kuis.forEach(function (q, i) { lipat(i, false); });
       umpan.forEach(function (u) { u.hidden = true; u.textContent = ""; });
       hasil.textContent = ""; ulang.hidden = true; ulangSalah.hidden = true;
+      if (o.setelahPeriksa) o.setelahPeriksa([]);
       var pertama = form.querySelector("input");
       if (pertama) pertama.focus();
     });
@@ -480,15 +483,20 @@
      Di halaman Belajar, sesudah daftar pelajaran. Satu soal acak dari kuis setiap pelajaran; soal, pilihan, dan
      penjelasan sama persis dengan kuis pelajaran (tanpa soal baru). Jawaban salah diberi tautan "Baca lagi" ke
      pelajaran asalnya. Tombol "Ganti soal" memilih soal lain. Tidak dinilai, tidak disimpan, tanpa animasi. */
-  function pilihSoalUlangan(daftar, acak) {
-    return daftar.filter(function (m) { return m.kuis && m.kuis.length; }).map(function (m) {
-      var q = m.kuis[Math.min(m.kuis.length - 1, Math.floor(acak() * m.kuis.length))];
+  // Arif + Laras (29 Nov 2026, IDE.md #80): hindari (boleh kosong) = { idPelajaran: nomorSoal0 } → hanya pelajaran itu,
+  // dan soal yang baru saja keluar dilewati bila pelajaran punya lebih dari satu soal.
+  function pilihSoalUlangan(daftar, acak, hindari) {
+    return daftar.filter(function (m) {
+      return m.kuis && m.kuis.length && (!hindari || Object.prototype.hasOwnProperty.call(hindari, m.id));
+    }).map(function (m) {
+      var calon = hindari && m.kuis.length > 1 ? m.kuis.filter(function (x, k) { return k !== hindari[m.id]; }) : m.kuis;
+      var q = calon[Math.min(calon.length - 1, Math.floor(acak() * calon.length))];
       // Arif (29 Nov 2026, IDE.md #77): bila soal punya kalimat/bagian sumber, tautan "Baca lagi" membawa nomor soalnya
       // (&sumber=N, 1-based) agar pelajaran langsung membuka kalimat itu.
       var n = m.kuis.indexOf(q) + 1;
       var adaSumber = (q.sumberFrasa && q.sumberFrasa.length) || q.sumberBagian;
       return { soal: q.soal, pilihan: q.pilihan, benar: q.benar, jelas: q.jelas,
-        asal: { judul: m.judul, href: "pelajaran.html?m=" + m.id + (adaSumber ? "&sumber=" + n : "") } };
+        asal: { judul: m.judul, href: "pelajaran.html?m=" + m.id + (adaSumber ? "&sumber=" + n : ""), id: m.id, no: n - 1 } };
     });
   }
   function renderKuisUlangan() {
@@ -497,16 +505,31 @@
     var form = null;
     var pesan = el("p", { class: "kuis-pengantar", role: "status", "aria-live": "polite" });
     var ganti = el("button", { type: "button", class: "tombol kuis-ulang", text: "Ganti soal" });
-    var baris = el("div", { class: "kuis-aksi kuis-ulangan-ganti" }, [ganti]);
-    function pasang() {
-      var soal = pilihSoalUlangan(MODUL, Math.random);
+    // Arif + Laras (29 Nov 2026, IDE.md #80 Kirana): sesudah diperiksa, bila ada jawaban belum tepat, tombol
+    // "Soal lain dari pelajaran yang belum tepat (N)" membuat kuis baru: satu soal acak dari setiap pelajaran itu, sebisa
+    // mungkin berbeda dari soal tadi. Hanya di memori halaman (tidak disimpan). "Ganti soal" kembali ke semua pelajaran.
+    var latih = el("button", { type: "button", class: "tombol kuis-ulang kuis-latih-salah", hidden: "" });
+    var baris = el("div", { class: "kuis-aksi kuis-ulangan-ganti" }, [ganti, latih]);
+    var asalSalah = [];
+    function pasang(hindari) {
+      var soal = pilihSoalUlangan(MODUL, Math.random, hindari);
       var baru = buatKuis({ kuis: soal }, {
         tanpaJudul: true,
-        pengantar: soal.length + " soal, satu dari kuis setiap pelajaran, dipilih acak. Cocok untuk mengulang setelah selesai belajar. Bila jawaban belum tepat, ada tautan yang langsung membuka kalimat jawabannya di pelajaran. Tidak dinilai dan tidak disimpan.",
-        bagus: ". Bagus, inti setiap pelajaran sudah Anda ingat. Coba Ganti soal untuk mengulang dengan soal lain."
+        pengantar: hindari
+          ? soal.length + " soal, satu dari setiap pelajaran yang tadi belum tepat, dipilih acak dan sebisa mungkin berbeda dari soal tadi. Bila jawaban belum tepat, ada tautan yang langsung membuka kalimat jawabannya di pelajaran. Tidak dinilai dan tidak disimpan."
+          : soal.length + " soal, satu dari kuis setiap pelajaran, dipilih acak. Cocok untuk mengulang setelah selesai belajar. Bila jawaban belum tepat, ada tautan yang langsung membuka kalimat jawabannya di pelajaran. Tidak dinilai dan tidak disimpan.",
+        bagus: hindari
+          ? ". Bagus, pelajaran yang tadi belum tepat kini terjawab benar. Pilih Ganti soal untuk mengulang semua pelajaran."
+          : ". Bagus, inti setiap pelajaran sudah Anda ingat. Coba Ganti soal untuk mengulang dengan soal lain.",
+        setelahPeriksa: function (daftar) {
+          asalSalah = daftar;
+          latih.textContent = "Soal lain dari pelajaran yang belum tepat (" + daftar.length + ")";
+          latih.hidden = !daftar.length;
+        }
       });
       if (form) form.parentNode.replaceChild(baru, form); else wadah.insertBefore(baru, baris);
       form = baru;
+      asalSalah = []; latih.hidden = true;
       return baru;
     }
     var cadangan = document.getElementById("kuis-ulangan-tanpa-js");
@@ -517,6 +540,15 @@
     ganti.addEventListener("click", function () {
       var baru = pasang();
       pesan.textContent = "Soal baru dipilih. Mulai lagi dari soal 1.";
+      var pertama = baru.querySelector("input");
+      if (pertama) pertama.focus();
+    });
+    latih.addEventListener("click", function () {
+      if (!asalSalah.length) return;
+      var hindari = {};
+      asalSalah.forEach(function (a) { hindari[a.id] = a.no; });
+      var baru = pasang(hindari);
+      pesan.textContent = Object.keys(hindari).length + " soal baru dari pelajaran yang belum tepat. Mulai dari soal 1.";
       var pertama = baru.querySelector("input");
       if (pertama) pertama.focus();
     });

@@ -1308,4 +1308,13 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Dampak bagi pemula: latihan terarah ke topik yang belum dikuasai, tanpa menyimpan nilai.
 - Aturan: tanpa biaya, tanpa animasi, tidak menyimpan apa pun (hanya di memori halaman), fokus pindah ke soal 1, dapat diakses keyboard, tanpa bahasa ajakan beli/jual.
 - Usaha: kecil (Arif + Laras; Nina cek + uji balik; Dewi 390/1280px).
-- Status: diusulkan Kirana 29 Nov 18.xx; dipilih Bima 29 Nov 18.xx untuk Arif + Laras + Nina, sesi 19.xx.
+- Status: diusulkan Kirana 29 Nov 18.xx; dipilih Bima 29 Nov 18.xx untuk Arif + Laras + Nina, sesi 19.xx. **Selesai 29 Nov 19.xx** (tombol di samping "Ganti soal", tersembunyi bila semua benar atau setelah "Ulangi kuis"; cek 2f-49 + 7 uji balik).
+
+### 81. Halaman Belajar: tautan lompat "Ke Kuis ulangan" di atas daftar pelajaran (Kirana, 29 Nov 2026, 19.xx WIB) ★ paling berdampak — kecil
+- Masalah/peluang: Kuis ulangan kini jadi alat latihan utama (#71, #77–#80), tetapi letaknya di bawah delapan kartu pelajaran. Di 390px pemula harus menggulir jauh dan bisa tidak tahu kuis itu ada.
+- Ide: satu baris kecil di atas daftar pelajaran: "Sudah selesai belajar? Ke Kuis ulangan (8 soal)" berupa tautan jangkar ke #judul-kuis. Jumlah soal diambil dari data (bukan angka tetap). Tanpa JS tetap jalan sebagai tautan jangkar biasa.
+- Acuan tren: tautan "Lompat ke latihan" di aplikasi belajar seluler.
+- Dampak bagi pemula: kuis ulangan mudah ditemukan, terutama di HP.
+- Aturan: tanpa biaya, tanpa animasi (gulir mengikuti prefers-reduced-motion), dapat diakses keyboard, teks netral.
+- Usaha: kecil (Dewi + Arif; Nina cek + uji balik).
+- Status: diusulkan Kirana 29 Nov 19.xx; dipilih Bima 29 Nov 19.xx untuk Dewi + Arif, sesi 20.xx.

@@ -2794,3 +2794,11 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Dewi: tangkapan 390px gelap rapi (kalimat panjang pindah baris wajar). Tegar: hanya teks & JS lokal, tidak ada rahasia. Yoga: push ke main.
 - Kirana + Laras: usulan #80 ("Soal lain dari pelajaran yang belum tepat"), dipilih Bima untuk Arif + Laras + Nina sesi 19.xx.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+
+## 29 Nov 2026, 19.xx WIB — sesi kerja (Bima)
+- Arif + Laras: #80 selesai. Sesudah "Periksa jawaban" di Kuis ulangan, bila ada jawaban belum tepat muncul tombol "Soal lain dari pelajaran yang belum tepat (N)" di samping "Ganti soal". Klik = kuis baru berisi satu soal acak dari setiap pelajaran itu, soal yang tadi keluar dilewati (bila pelajaran punya soal lain). Pesan status: "N soal baru dari pelajaran yang belum tepat. Mulai dari soal 1.", fokus ke soal 1. Tombol hilang bila semua benar atau setelah "Ulangi kuis". "Ganti soal" kembali ke 8 pelajaran. Laras menulis pengantar & pesan "semua benar" khusus kuis terarah. Kuis halaman pelajaran tidak berubah. Tidak menyimpan apa pun.
+- Nina: cek 2f-49 (pemilihan soal, alur tombol di DOM tiruan) + 7 uji balik; dua uji balik 2f-38 disesuaikan dengan teks kode baru. Uji peramban: tombol (4) di 390px gelap & (6) di 1280px terang, kuis baru 4/6 soal, fokus soal 1, tanpa scroll horizontal & galat JS. `node tests/cek.mjs` lolos. Kurikulum tidak berubah → PDF tidak dibuat ulang.
+- Dewi: tangkapan 390px gelap (tombol dua baris, rapi) & 1280px terang (satu baris). Tegar: hanya JS lokal, tanpa simpan/kirim. Yoga: push ke main.
+- Kirana: usulan #81 (tautan "Ke Kuis ulangan" di atas daftar pelajaran), dipilih Bima untuk Dewi + Arif sesi 20.xx.
+- Agenda: tidak ada rutin di sesi ini (rutin 07.xx & 13.xx). Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+

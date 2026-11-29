@@ -2685,7 +2685,7 @@ ok(!cekLaba9b({ laba9b: { 2025: 90, 2026: 100 }, sumber: [] }), "cek laba9b tida
   ok(!s38.length, "kuis ulangan semua pelajaran (2f-38): " + s38.join("; "));
   const gantiR = (a, b) => blokRender.replace(a, b);
   for (const [blok, js, html, pesan] of [
-    [gantiR("Math.min(m.kuis.length - 1, Math.floor(acak() * m.kuis.length))", "Math.floor(acak() * m.kuis.length)"), app, htmlBelajar, "acak()=1"],
+    [gantiR("Math.min(calon.length - 1, Math.floor(acak() * calon.length))", "Math.floor(acak() * calon.length)"), app, htmlBelajar, "acak()=1"],
     [gantiR("return { soal: q.soal, pilihan: q.pilihan, benar: q.benar, jelas: q.jelas,", "return { soal: q.soal + \"?\", pilihan: q.pilihan, benar: q.benar, jelas: q.jelas,"), app, htmlBelajar, "sama persis"],
     [gantiR('        if (!tepat && q.asal) { u.appendChild(document.createTextNode(" ")); u.appendChild(el("a", { href: q.asal.href, text: "Baca lagi: " + q.asal.judul })); }\n', ""), app, htmlBelajar, "Baca lagi"],
     [gantiR("if (!tepat && q.asal)", "if (q.asal)"), app, htmlBelajar, "jawaban benar tanpa tautan"],
@@ -2693,11 +2693,120 @@ ok(!cekLaba9b({ laba9b: { 2025: 90, 2026: 100 }, sumber: [] }), "cek laba9b tida
     [gantiR("    if (cadangan) cadangan.hidden = true;\n", ""), app, htmlBelajar, "cadangan"],
     [gantiR("(o.bagus || \". Bagus, Anda siap ke pelajaran berikutnya.\")", "\". Bagus, Anda siap ke pelajaran berikutnya.\""), app, htmlBelajar, "pesan semua benar"],
     [gantiR("      if (form) form.parentNode.replaceChild(baru, form); else wadah.insertBefore(baru, baris);", "      wadah.insertBefore(baru, baris);"), app, htmlBelajar, "tetap satu"],
-    [gantiR("      if (pertama) pertama.focus();\n    });\n  }", "    });\n  }"), app, htmlBelajar, "memfokus pilihan pertama"],
+    [gantiR('Mulai lagi dari soal 1.";\n      var pertama = baru.querySelector("input");\n      if (pertama) pertama.focus();\n', 'Mulai lagi dari soal 1.";\n'), app, htmlBelajar, "memfokus pilihan pertama"],
     [gantiR('      pesan.textContent = "Soal baru dipilih. Mulai lagi dari soal 1.";\n', ""), app, htmlBelajar, "diumumkan"],
     [blokRender, app.replace("  renderKuisUlangan();\n", ""), htmlBelajar, "wajib dipanggil"],
     [blokRender, app, htmlBelajar.replace('<div id="kuis-ulangan">', "<div>"), "belajar.html wajib"],
   ]) ok((blok !== blokRender || js !== app || html !== htmlBelajar) && ujiUlangan(blok, js, html).some((x) => x.includes(pesan)), `uji balik kuis ulangan: "${pesan}" harus tertangkap`);
+
+  // 2f-49 (Nina, 29 Nov 2026 19.xx; Arif + Laras, IDE.md #80): sesudah Kuis ulangan diperiksa, tombol "Soal lain dari
+  // pelajaran yang belum tepat (N)" muncul hanya bila ada jawaban belum tepat; klik = kuis baru berisi satu soal dari setiap
+  // pelajaran itu (urut pelajaran), soal tadi dilewati bila ada soal lain, pesan status menyebut jumlah, fokus ke soal 1.
+  // "Ulangi kuis" & semua benar menyembunyikan tombol; "Ganti soal" kembali ke semua pelajaran. Tidak menyimpan apa pun.
+  const ujiLatih = (blok) => {
+    const salah = [];
+    const { doc, semua } = buatDom();
+    const buatAsli = doc.createElement;
+    doc.createElement = (tag) => {
+      const e = buatAsli(tag);
+      e.querySelector = (sel) => {
+        const isi = semua(e).filter((n) => n.nodeType === 1 && n !== e);
+        const c = sel.match(/^input\[name="([^"]+)"\]:checked$/);
+        if (c) return isi.find((n) => n.nodeName === "INPUT" && n.getAttribute("name") === c[1] && n.checked) || null;
+        return sel === "input" ? isi.find((n) => n.nodeName === "INPUT") || null : null;
+      };
+      e.reset = () => semua(e).forEach((n) => { if (n.nodeName === "INPUT") n.checked = false; });
+      return e;
+    };
+    const ctxL = {
+      document: doc, MODUL, URLSearchParams, location: { search: "" }, Math: Object.assign(Object.create(Math), { random: () => 0 }),
+      localStorage: { getItem: () => null, setItem() {} }, sessionStorage: { getItem: () => null, setItem() {} },
+      NodeFilter: { SHOW_TEXT: 4, FILTER_ACCEPT: 1, FILTER_REJECT: 2, FILTER_SKIP: 3 },
+      window: { ISTILAH: [], innerWidth: 390, innerHeight: 800, addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) },
+    };
+    try { vm.runInNewContext(ambilEl + "\n" + blok + "\n;globalThis.pilih = pilihSoalUlangan; globalThis.render = renderKuisUlangan;", ctxL); }
+    catch (e) { return ["galat: " + e.message]; }
+    const M = MODUL.filter((m) => m.kuis && m.kuis.length);
+    // a) pemilihan soal
+    const h1 = {}; h1[M[0].id] = 0; h1[M[3].id] = 2;
+    const d1 = ctxL.pilih(MODUL, () => 0, h1);
+    if (d1.length !== 2 || d1[0].asal.id !== M[0].id || d1[1].asal.id !== M[3].id) salah.push("hanya pelajaran yang belum tepat, urut pelajaran");
+    else {
+      if (d1[0].soal !== M[0].kuis[1].soal || d1[0].asal.no !== 1) salah.push("soal tadi dilewati (acak 0 → soal berikutnya)");
+      if (d1[1].soal !== M[3].kuis[0].soal) salah.push("acak 0 → soal pertama yang bukan soal tadi");
+    }
+    const h2 = {}; h2[M[1].id] = M[1].kuis.length - 1;
+    const d2 = ctxL.pilih(MODUL, () => 1, h2);
+    if (!d2.length || d2[0].soal !== M[1].kuis[M[1].kuis.length - 2].soal) salah.push("acak()=1 tetap di dalam daftar dan tidak memilih soal tadi");
+    const tunggal = [{ id: "x", judul: "X", kuis: [{ soal: "S?", pilihan: ["a", "b"], benar: 0, jelas: "j" }] }];
+    const d3 = ctxL.pilih(tunggal, () => 0.5, { x: 0 });
+    if (d3.length !== 1 || d3[0].soal !== "S?") salah.push("pelajaran satu soal tetap dapat soalnya");
+    const d4 = ctxL.pilih(MODUL, () => 0);
+    if (d4.length !== M.length) salah.push("tanpa hindari: semua pelajaran (tidak berubah)");
+    // b) alur di halaman
+    const wadah = doc.createElement("div"); wadah.setAttribute("id", "kuis-ulangan"); doc.body.appendChild(wadah);
+    try { ctxL.render(); } catch (e) { return [...salah, "render galat: " + e.message]; }
+    const form = () => wadah.anak.find((c) => c.nodeName === "FORM");
+    const isi = (f) => semua(f).filter((x) => x.nodeType === 1);
+    const latih = semua(wadah).find((x) => x.nodeName === "BUTTON" && /kuis-latih-salah/.test(x.className || ""));
+    const ganti = semua(wadah).find((x) => x.nodeName === "BUTTON" && x.textContent === "Ganti soal");
+    const pesan = semua(wadah).find((x) => x.nodeName === "P" && x.getAttribute("role") === "status" && x.className === "kuis-pengantar");
+    if (!latih || !ganti) return [...salah, "tombol latihan terarah wajib ada di samping Ganti soal"];
+    if (!latih.hidden) salah.push("tombol tersembunyi sebelum diperiksa");
+    const kirim = (f) => (f.pendengar.submit || []).forEach((h) => h({ preventDefault() {} }));
+    const jawab = (f, soal, salahDi) => isi(f).filter((x) => x.nodeName === "INPUT").forEach((r) => {
+      const i = +r.getAttribute("name").slice(5), j = +r.getAttribute("value"); r.value = String(j);
+      r.checked = salahDi.includes(i) ? j === (soal[i].benar + 1) % soal[i].pilihan.length : j === soal[i].benar;
+    });
+    const s1 = ctxL.pilih(MODUL, () => 0);
+    const f1 = form();
+    jawab(f1, s1, []); kirim(f1);
+    if (!latih.hidden) salah.push("semua benar: tombol tetap tersembunyi");
+    jawab(f1, s1, [0, 2]); kirim(f1);
+    if (latih.hidden || latih.textContent !== "Soal lain dari pelajaran yang belum tepat (2)") salah.push('ada 2 belum tepat: tombol "Soal lain dari pelajaran yang belum tepat (2)" tampil, didapat "' + latih.textContent + '"');
+    doc.activeElement = null;
+    (latih.pendengar.click || []).forEach((h) => h({ target: latih }));
+    const f2 = form();
+    const fs2 = f2 ? isi(f2).filter((x) => x.nodeName === "FIELDSET") : [];
+    if (!f2 || f2 === f1 || wadah.anak.filter((c) => c.nodeName === "FORM").length !== 1) salah.push("klik wajib mengganti formulir (tetap satu)");
+    else {
+      if (fs2.length !== 2) salah.push("kuis baru 2 soal, ada " + fs2.length);
+      const leg = fs2.map((x) => (isi(x).find((y) => y.nodeName === "LEGEND") || {}).textContent || "");
+      if (leg[0] !== "1. " + M[0].kuis[1].soal || leg[1] !== "2. " + M[2].kuis[1].soal) salah.push("soal baru dari pelajaran yang belum tepat & berbeda dari tadi: " + leg.join(" | "));
+      if (doc.activeElement !== isi(f2).find((x) => x.nodeName === "INPUT")) salah.push("fokus ke pilihan pertama soal 1");
+      const peng = isi(f2).find((x) => x.className === "kuis-pengantar");
+      if (!peng || !peng.textContent.startsWith("2 soal, satu dari setiap pelajaran yang tadi belum tepat")) salah.push("pengantar kuis terarah menyebut jumlah & asal");
+    }
+    if (!pesan || pesan.textContent !== "2 soal baru dari pelajaran yang belum tepat. Mulai dari soal 1.") salah.push("jumlah soal diumumkan di role=status");
+    if (!latih.hidden) salah.push("tombol disembunyikan lagi sampai kuis baru diperiksa");
+    if (f2) {
+      const s2 = ctxL.pilih(MODUL, () => 0, (() => { const h = {}; h[M[0].id] = 0; h[M[2].id] = 0; return h; })());
+      jawab(f2, s2, [1]); kirim(f2);
+      if (latih.hidden || !/\(1\)$/.test(latih.textContent)) salah.push("kuis terarah yang masih salah: tombol (1) tampil lagi");
+      const ulang = isi(f2).find((x) => x.nodeName === "BUTTON" && x.textContent === "Ulangi kuis");
+      (ulang && ulang.pendengar.click || []).forEach((h) => h({}));
+      if (!latih.hidden) salah.push("Ulangi kuis menyembunyikan tombol");
+      jawab(f2, s2, []); kirim(f2);
+      const hasil = isi(f2).find((x) => x.nodeName === "P" && /kuis-hasil/.test(x.className));
+      if (!hasil || !/^2 dari 2 benar\. Bagus, pelajaran yang tadi belum tepat kini terjawab benar\./.test(hasil.textContent)) salah.push("pesan semua benar kuis terarah: " + (hasil && hasil.textContent));
+    }
+    (ganti.pendengar.click || []).forEach((h) => h({ target: ganti }));
+    const f3 = form();
+    if (!f3 || isi(f3).filter((x) => x.nodeName === "FIELDSET").length !== M.length) salah.push("Ganti soal kembali ke semua pelajaran");
+    if (/kuis-latih-salah|setelahPeriksa/.test(blok.slice(0, blok.indexOf("  function pilihSoalUlangan(")).replace(/if \(o\.setelahPeriksa\)[^\n]*\n/g, ""))) salah.push("kuis halaman pelajaran tidak memakai tombol ini");
+    return salah;
+  };
+  const s49 = ujiLatih(blokRender);
+  ok(!s49.length, "2f-49: " + s49.join("; "));
+  for (const [rusak, pesan] of [
+    [gantiR("k !== hindari[m.id]", "true"), "soal tadi dilewati"],
+    [gantiR("(!hindari || Object.prototype.hasOwnProperty.call(hindari, m.id))", "true"), "hanya pelajaran yang belum tepat"],
+    [gantiR("          latih.hidden = !daftar.length;\n", "          latih.hidden = false;\n"), "semua benar"],
+    [gantiR("      if (o.setelahPeriksa) o.setelahPeriksa([]);\n", ""), "Ulangi kuis menyembunyikan"],
+    [gantiR('" soal baru dari pelajaran yang belum tepat. Mulai dari soal 1."', '" soal baru."'), "diumumkan"],
+    [gantiR("      asalSalah = []; latih.hidden = true;\n", "      asalSalah = [];\n"), "disembunyikan lagi"],
+    [gantiR('      if (pertama) pertama.focus();\n    });\n  }', '    });\n  }'), "fokus ke pilihan pertama"],
+  ]) ok(rusak !== blokRender && ujiLatih(rusak).some((x) => x.includes(pesan)), `uji balik 2f-49: "${pesan}" harus tertangkap`);
 }
 
 // Tegar & Arif (10 Nov 16.10): setiap fetch() di assets/*.js hanya ke alamat relatif situs sendiri
