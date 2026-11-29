@@ -92,7 +92,11 @@ const KUIS_TAMBAHAN = [
   // Laras + Sari + Hana (28 Nov 21.xx): soal ke-5 untuk tiga pelajaran
   ["lot-dan-transaksi", "Mengapa sering keluar-masuk saham justru bisa menggerus hasil?", ["Setiap kali membeli atau menjual, sekuritas mengenakan biaya", "Karena ada biaya di kedua sisi, harga harus naik melebihi total biaya dulu", "sering keluar-masuk saham justru menggerus hasil"]],
   ["laporan-keuangan", "Apa itu EPS (laba per saham)?", ["laba bersih dibagi jumlah saham beredar", "PER = harga saham ÷ EPS"]],
-  ["mengelola-risiko", "Anda sudah menulis alasan membeli sebuah saham. Kapan sebaiknya alasan itu ditinjau?", ["Tentukan alasan membeli", "tinjau setiap laporan kuartal", "Jika alasannya sudah tidak berlaku, itu sinyal untuk mengevaluasi ulang"]]
+  ["mengelola-risiko", "Anda sudah menulis alasan membeli sebuah saham. Kapan sebaiknya alasan itu ditinjau?", ["Tentukan alasan membeli", "tinjau setiap laporan kuartal", "Jika alasannya sudah tidak berlaku, itu sinyal untuk mengevaluasi ulang"]],
+  // Laras + Sari + Hana (29 Nov 07.xx): soal ke-5 untuk tiga pelajaran terakhir; Galih meninjau soal ROE
+  ["apa-itu-saham", "Di Indonesia, di mana saham emiten diperdagangkan, dan siapa yang mengawasinya?", ["diperdagangkan di Bursa Efek Indonesia (BEI) dan diawasi Otoritas Jasa Keuangan (OJK)"]],
+  ["buka-rekening", "Bagaimana memastikan perusahaan sekuritas pilihan Anda resmi?", ["Cek nama sekuritas di situs resmi OJK atau daftar anggota bursa di situs BEI", "berizin OJK dan menjadi anggota BEI"]],
+  ["praktik-analisis-sendiri", "Setelah menghitung ROE di Bagian B, angka itu dibandingkan dengan apa?", ["hitung laba bersih ÷ ekuitas", "Bandingkan dengan dua pesaing tadi", "Sebutkan dua perusahaan sejenis untuk pembanding"]]
 ];
 const cekKuisTambahan = (daftar, aturan) => {
   const salah = [];
@@ -114,6 +118,8 @@ ok(MODUL.find((m) => m.id === "saham-syariah").kuis.length === 5 && MODUL.find((
 ok(MODUL.every((m) => m.kuis.length >= 4), "2f-40: setiap pelajaran minimal 4 soal (bagian baru ikut ditanyakan)");
 ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => MODUL.find((m) => m.id === id).kuis.length === 5),
   "2f-41: pelajaran Lot & transaksi, Laporan keuangan, Mengelola risiko masing-masing 5 soal");
+// Nina (29 Nov 07.xx, cek 2f-42): kini kedelapan pelajaran 5 soal
+ok(MODUL.length === 8 && MODUL.every((m) => m.kuis.length === 5), "2f-42: kedelapan pelajaran masing-masing 5 soal");
 {
   const salin = () => JSON.parse(JSON.stringify(MODUL));
   const ujiBalik = [
@@ -122,7 +128,11 @@ ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => M
     [(d) => { d.find((m) => m.id === "apa-itu-saham").kuis.push({ soal: "Baru?", pilihan: ["a", "b", "c"], benar: 0, jelas: "x" }); }, "tanpa daftar frasa sumber"],
     [(d) => { const m = d.find((x) => x.id === "lot-dan-transaksi"); m.isi = m.isi.replace("fraksi harga", "langkah harga"); }, "tidak ada di isi pelajaran"],
     [(d) => { const m = d.find((x) => x.id === "laporan-keuangan"); m.isi = m.isi.replace("laba bersih dibagi jumlah saham beredar", "laba dibagi saham"); }, "tidak ada di isi pelajaran"],
-    [(d) => { const m = d.find((x) => x.id === "mengelola-risiko"); m.isi = m.isi.replace("tinjau setiap laporan kuartal", "tinjau sesekali"); }, "tidak ada di isi pelajaran"]
+    [(d) => { const m = d.find((x) => x.id === "mengelola-risiko"); m.isi = m.isi.replace("tinjau setiap laporan kuartal", "tinjau sesekali"); }, "tidak ada di isi pelajaran"],
+    [(d) => { const m = d.find((x) => x.id === "apa-itu-saham"); m.isi = m.isi.replace("diawasi Otoritas Jasa Keuangan (OJK)", "diawasi pemerintah"); }, "tidak ada di isi pelajaran"],
+    [(d) => { const m = d.find((x) => x.id === "buka-rekening"); m.isi = m.isi.replace("daftar anggota bursa di situs BEI", "situs mana pun"); }, "tidak ada di isi pelajaran"],
+    [(d) => { const m = d.find((x) => x.id === "praktik-analisis-sendiri"); m.isi = m.isi.replace("Bandingkan dengan dua pesaing tadi", "Catat angkanya"); }, "tidak ada di isi pelajaran"],
+    [(d) => { d.find((m) => m.id === "buka-rekening").kuis[4].soal = "Soal ke-5 karangan?"; }, "tanpa daftar frasa sumber"]
   ];
   for (const [ubah, pesan] of ujiBalik) {
     const d = salin(); ubah(d);

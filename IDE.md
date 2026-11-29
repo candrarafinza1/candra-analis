@@ -1246,3 +1246,12 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Aturan: tanpa biaya, hanya teks (ringan di HP murah), tanpa animasi baru, bisa keyboard (komponen kuis yang sama), tanpa bahasa ajakan beli/jual.
 - Status: dipilih Bima 28 Nov 21.xx, selesai sesi yang sama.
 
+
+### 74. Kuis pelajaran: tautan "Lihat kalimat sumbernya" pada jawaban yang belum tepat (Kirana + Laras, 29 Nov 2026, 07.xx WIB) — sedang
+- Masalah/peluang: kini kedelapan pelajaran punya 5 soal, dan jawaban soal ke-4/ke-5 selalu diambil dari kalimat pelajaran (tercatat di `KUIS_TAMBAHAN`). Tetapi saat jawaban belum tepat, pemula harus menggulir ulang seluruh pelajaran untuk mencari kalimat itu.
+- Ide: di bawah penjelasan jawaban yang belum tepat, tampilkan tautan "Lihat kalimat sumbernya" yang menggulir ke paragraf/butir pelajaran yang memuat jawaban, lalu menandainya sebentar (garis tepi, tanpa kedip). Frasa sumber disimpan di data soal (field baru `sumberFrasa`), sehingga tes dan tampilan memakai satu sumber yang sama.
+- Acuan tren: "jump to source" di aplikasi belajar dan pembaca dokumen dengan sorotan kutipan.
+- Dampak bagi pemula: kesalahan langsung tersambung ke kalimat yang perlu dibaca ulang, belajar jadi lebih cepat tanpa menambah teks baru.
+- Aturan: tanpa biaya, hanya JS kecil (ringan di HP murah), gulir halus hanya bila `prefers-reduced-motion` tidak aktif, tautan bisa keyboard dan fokus pindah ke paragraf tujuan, tanpa bahasa ajakan beli/jual, tidak menyimpan apa pun.
+- Usaha: sedang (Arif fitur + pindah frasa ke data soal; Dewi tanda sorotan; Nina cek bahwa setiap `sumberFrasa` ada di isi; Laras memastikan frasa yang dipilih memang kalimat jawaban).
+- Status: dipilih Bima 29 Nov 07.xx untuk sesi berikutnya (Arif + Dewi).

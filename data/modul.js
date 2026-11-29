@@ -49,6 +49,16 @@ window.MODUL = [
         ],
         "benar": 1,
         "jelas": "Saat suspensi, saham untuk sementara tidak bisa diperdagangkan, jadi Anda belum bisa menjualnya."
+      },
+      {
+        "soal": "Di Indonesia, di mana saham emiten diperdagangkan, dan siapa yang mengawasinya?",
+        "pilihan": [
+          "Di bank tempat Anda menabung, diawasi kantor perusahaan itu",
+          "Di Bursa Efek Indonesia (BEI), diawasi Otoritas Jasa Keuangan (OJK)",
+          "Di grup percakapan investor, tanpa pengawas"
+        ],
+        "benar": 1,
+        "jelas": "Saham emiten diperdagangkan di Bursa Efek Indonesia (BEI) dan diawasi Otoritas Jasa Keuangan (OJK)."
       }
     ],
     isi: `
@@ -218,6 +228,16 @@ window.MODUL = [
         ],
         "benar": 2,
         "jelas": "SID adalah nomor identitas tunggal Anda sebagai investor di pasar modal Indonesia, didapat bersama rekening efek dan RDN."
+      },
+      {
+        "soal": "Bagaimana memastikan perusahaan sekuritas pilihan Anda resmi?",
+        "pilihan": [
+          "Cek namanya di situs resmi OJK atau daftar anggota bursa di situs BEI",
+          "Lihat jumlah pengikut akun media sosialnya",
+          "Percaya bila iklannya menjanjikan untung tetap"
+        ],
+        "benar": 0,
+        "jelas": "Sekuritas resmi berizin OJK dan menjadi anggota BEI. Cek nama sekuritas di situs resmi OJK atau daftar anggota bursa di situs BEI."
       }
     ],
     isi: `
@@ -648,6 +668,16 @@ window.MODUL = [
         ],
         "benar": 0,
         "jelas": "Status syariah dicek di Daftar Efek Syariah periode berjalan, karena daftarnya diperbarui berkala."
+      },
+      {
+        "soal": "Setelah menghitung ROE di Bagian B, angka itu dibandingkan dengan apa?",
+        "pilihan": [
+          "Dengan harga saham hari ini",
+          "Dengan ROE dua pesaing yang Anda pilih di Bagian A",
+          "Dengan jumlah karyawan perusahaan"
+        ],
+        "benar": 1,
+        "jelas": "ROE dihitung dari laba bersih ÷ ekuitas, lalu dibandingkan dengan dua pesaing tadi agar angkanya punya pembanding."
       }
     ],
     isi: `

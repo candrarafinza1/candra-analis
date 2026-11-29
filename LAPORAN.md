@@ -2731,3 +2731,11 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Nina: 3 baris frasa sumber baru di `KUIS_TAMBAHAN`, cek 2f-41 + 2 uji balik; `node tests/cek.mjs` lolos. Dewi: 3 pelajaran di 390px gelap & 1280px terang, pengantar "Lima soal singkat", tanpa scroll horizontal & galat JS. Tegar: hanya teks kuis, tidak ada rahasia. Yoga: push ke main.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
 
+
+### 29 Nov 2026, 07.xx WIB — Bima
+- Email masuk kerja pagi terkirim ke Rafinza 07.1x (12 karyawan, tugas per orang, status cek lolos, Asisten AI masih menunggu key di Vercel).
+- Raka + Fajar + Hana (rutin Agenda pagi): Agenda: +0 IPO, +0 dividen, −0 kedaluwarsa. Pencarian dividen & IPO Desember hanya memunculkan BBCA (bank konvensional, bukan syariah), KMDS & MEDC (masih di daftar tunggu cek DES), dan berita IPO lama 2025. Fajar: DES terbaru di OJK tetap KEP-21/D.04/2026 (periode II belum terbit). ANDA & BUAT, BSSR, MBMA tetap dijadwalkan dicari Senin 07.xx.
+- Laras + Sari + Hana: soal ke-5 untuk Apa itu saham? (BEI & OJK), Membuka rekening (cara memastikan sekuritas resmi), Praktik analisis sendiri (ROE dibandingkan dengan dua pesaing). Galih meninjau soal ROE (rumus laba bersih ÷ ekuitas sesuai pelajaran). Kini kedelapan pelajaran punya 5 soal. PDF modul dibuat ulang.
+- Nina: 3 baris frasa sumber baru di `KUIS_TAMBAHAN`, cek 2f-42 + 4 uji balik; `node tests/cek.mjs` lolos. Dewi: 3 pelajaran + Belajar di 390px gelap & 1280px terang, pengantar "Lima soal singkat", tanpa scroll horizontal & galat JS. Arif: pengantar & kuis ulangan otomatis ikut jumlah soal, tidak perlu diubah. Tegar: hanya teks kuis, tidak ada rahasia. Yoga: push ke main.
+- Kirana + Laras: usulan IDE.md #74 (tautan "Lihat kalimat sumbernya" pada jawaban kuis yang belum tepat); Bima memilihnya untuk Arif + Dewi sesi berikutnya.
+- Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
