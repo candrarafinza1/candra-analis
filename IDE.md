@@ -1299,4 +1299,13 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Dampak bagi pemula: langsung tahu pelajaran mana yang perlu dibaca lagi, tanpa menggulir.
 - Aturan: tanpa biaya, teks saja tanpa animasi, tidak menyimpan apa pun, ikut diumumkan wilayah hasil (role=status) yang sudah ada, tanpa bahasa ajakan beli/jual.
 - Usaha: kecil (Arif + Laras; Nina cek + uji balik; Dewi 390/1280px).
-- Status: diusulkan Kirana 29 Nov 17.xx; dipilih Bima 29 Nov 17.xx untuk Arif + Laras + Nina, sesi 18.xx.
+- Status: diusulkan Kirana 29 Nov 17.xx; dipilih Bima 29 Nov 17.xx untuk Arif + Laras + Nina, sesi 18.xx; **selesai 29 Nov 18.xx** (kalimat hasil "Belum tepat di: A; B. Baca lagi pelajaran itu, lalu coba ulangi.", pemisah titik koma karena judul "Lot, harga, dan biaya transaksi" berisi koma; ikut dipakai bila ada soal belum dijawab; kuis pelajaran tetap; cek 2f-48).
+
+### 80. Kuis ulangan: "Ganti soal" bisa memilih soal lain dari pelajaran yang belum tepat saja (Kirana + Laras, 29 Nov 2026, 18.xx WIB) ★ paling berdampak — kecil
+- Masalah/peluang: sesudah hasil menyebut "Belum tepat di: ..." (#79), "Ganti soal" mengacak ulang kedelapan pelajaran. Pemula yang ingin melatih topik yang belum kuat harus menjawab lagi soal dari pelajaran yang sudah dikuasai.
+- Ide: bila ada jawaban belum tepat, di samping "Ganti soal" muncul tombol "Soal lain dari pelajaran yang belum tepat (N)": kuis baru hanya berisi satu soal acak (sebisa mungkin soal yang berbeda) dari setiap pelajaran itu. Pesan status mengumumkan jumlah soal baru. Kuis halaman pelajaran tidak berubah.
+- Acuan tren: mode "latih yang salah saja" di aplikasi bank soal & kartu hafalan.
+- Dampak bagi pemula: latihan terarah ke topik yang belum dikuasai, tanpa menyimpan nilai.
+- Aturan: tanpa biaya, tanpa animasi, tidak menyimpan apa pun (hanya di memori halaman), fokus pindah ke soal 1, dapat diakses keyboard, tanpa bahasa ajakan beli/jual.
+- Usaha: kecil (Arif + Laras; Nina cek + uji balik; Dewi 390/1280px).
+- Status: diusulkan Kirana 29 Nov 18.xx; dipilih Bima 29 Nov 18.xx untuk Arif + Laras + Nina, sesi 19.xx.

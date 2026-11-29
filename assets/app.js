@@ -428,8 +428,13 @@
         if (!tepat && q.asal) { u.appendChild(document.createTextNode(" ")); u.appendChild(el("a", { href: q.asal.href, text: "Baca lagi: " + q.asal.judul })); }
         if (!tepat && !q.asal && o.wadahIsi) tautSumber(u, q, i);
       });
+      // Arif + Laras (29 Nov 2026, IDE.md #79): di Kuis ulangan (soal punya asal), kalimat hasil menyebut pelajaran yang
+      // belum tepat, urut soal, dipisah titik koma (judul bisa berisi koma, mis. "Lot, harga, ..."), judul sama dengan teks "Dari pelajaran" (#78). Kuis halaman pelajaran tidak berubah.
+      var judulSalah = salahTerakhir.filter(function (i) { return m.kuis[i].asal; }).map(function (i) { return m.kuis[i].asal.judul; });
+      var kalimatSalah = judulSalah.length ? " Belum tepat di: " + judulSalah.join("; ") + "." : "";
       hasil.textContent = benar + " dari " + m.kuis.length + " benar" +
-        (kosong ? " (" + kosong + " soal belum dijawab)." : benar === m.kuis.length ? (o.bagus || ". Bagus, Anda siap ke pelajaran berikutnya.") : ". Baca lagi bagian yang belum tepat, lalu coba ulangi.");
+        (kosong ? " (" + kosong + " soal belum dijawab)." + kalimatSalah : benar === m.kuis.length ? (o.bagus || ". Bagus, Anda siap ke pelajaran berikutnya.") :
+          judulSalah.length ? "." + kalimatSalah + " Baca lagi pelajaran itu, lalu coba ulangi." : ". Baca lagi bagian yang belum tepat, lalu coba ulangi.");
       ulang.hidden = false;
       ulangSalah.hidden = salahTerakhir.length === 0;
     });

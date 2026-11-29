@@ -240,6 +240,44 @@ ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => M
     [js.replace('fs.appendChild(el("p", { class: "kuis-asal", id: idAsal, text: "Dari pelajaran: " + q.asal.judul }));', 'fs.appendChild(el("a", { class: "kuis-asal", id: idAsal, href: q.asal.href, text: "Dari pelajaran: " + q.asal.judul }));'), "<p> biasa"]
   ]) ok(rusak !== js && cek47(rusak).some((x) => x.includes(pesan)), `uji balik 2f-47: "${pesan}" harus tertangkap`);
 }
+// Nina (29 Nov 18.xx, cek 2f-48, IDE.md #79): kalimat hasil Kuis ulangan menyebut "Belum tepat di: <judul>, ..." urut soal;
+// kuis halaman pelajaran (tanpa asal) tetap memakai kalimat lama. Potongan kode hasil dijalankan dengan data contoh.
+{
+  const cek48 = (js) => {
+    const salah = [];
+    const a = js.indexOf("var judulSalah = "), b = js.indexOf("ulang.hidden = false;", a);
+    if (a < 0 || b < 0) return ["potongan kalimat hasil tidak ditemukan"];
+    const potong = js.slice(a, b);
+    const jalan = (kuis, salahT, benar, kosong, o) => {
+      const hasil = { textContent: "" };
+      try { new Function("m", "salahTerakhir", "benar", "kosong", "o", "hasil", potong)({ kuis }, salahT, benar, kosong, o, hasil); } catch (e) { return "GALAT " + e.message; }
+      return hasil.textContent;
+    };
+    const ul = ["Apa itu saham?", "Saham syariah", "Lot, harga, dan biaya"].map((j) => ({ asal: { judul: j, href: "x" } }));
+    const t1 = jalan(ul, [0, 2], 1, 0, {});
+    if (!t1.includes("Belum tepat di: Apa itu saham?; Lot, harga, dan biaya.")) salah.push("harus menyebut judul pelajaran urut soal, dipisah titik koma");
+    if (/Saham syariah/.test(t1)) salah.push("pelajaran yang benar tidak disebut");
+    const t2 = jalan(ul, [1], 2, 0, {});
+    if (!/Belum tepat di: Saham syariah\. Baca lagi pelajaran itu, lalu coba ulangi\.$/.test(t2)) salah.push("satu pelajaran: kalimat tunggal");
+    const t3 = jalan(ul, [], 3, 0, { bagus: ". Bagus." });
+    if (/Belum tepat/.test(t3)) salah.push("semua benar: tanpa Belum tepat di");
+    const t4 = jalan(ul, [0], 1, 1, {});
+    if (!/belum dijawab\)\. Belum tepat di: Apa itu saham\?\.$/.test(t4)) salah.push("ada yang kosong: tetap menyebut pelajaran yang salah");
+    const tp = jalan([{}, {}, {}], [0, 1], 1, 0, {});
+    if (tp !== "1 dari 3 benar. Baca lagi bagian yang belum tepat, lalu coba ulangi.") salah.push("kuis halaman pelajaran tidak berubah");
+    if (/localStorage|sessionStorage|fetch\(/.test(potong)) salah.push("tanpa menyimpan/kirim");
+    return salah;
+  };
+  const js = readFileSync("assets/app.js", "utf8");
+  const s48 = cek48(js);
+  ok(!s48.length, "2f-48: " + s48.join("; "));
+  for (const [rusak, pesan] of [
+    [js.replace("filter(function (i) { return m.kuis[i].asal; })", "filter(function (i) { return true; })"), "tidak berubah"],
+    [js.replace('" Belum tepat di: " + judulSalah.join("; ")', '" Belum tepat di: " + judulSalah.reverse().join("; ")'), "urut soal"],
+    [js.replace('(kosong ? " (" + kosong + " soal belum dijawab)." + kalimatSalah', '(kosong ? " (" + kosong + " soal belum dijawab)."'), "kosong"],
+    [js.replace('var kalimatSalah = judulSalah.length', 'try { localStorage.x = 1; } catch (e) {} var kalimatSalah = judulSalah.length'), "tanpa menyimpan"]
+  ]) ok(rusak !== js && cek48(rusak).some((x) => x.includes(pesan)), `uji balik 2f-48: "${pesan}" harus tertangkap`);
+}
 // Nina (29 Nov 07.xx, cek 2f-42): kini kedelapan pelajaran 5 soal
 ok(MODUL.length === 8 && MODUL.every((m) => m.kuis.length === 5), "2f-42: kedelapan pelajaran masing-masing 5 soal");
 {

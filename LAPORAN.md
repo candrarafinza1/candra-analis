@@ -2786,3 +2786,11 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Dewi: gaya `.kuis-asal` (0,85rem, warna tinta-2); tangkapan 390px gelap & 1280px terang rapi, judul pelajaran panjang pindah baris dengan wajar. Tegar: hanya teks & JS lokal, tidak ada rahasia. Yoga: push ke main.
 - Kirana + Laras: usulan #79 (hasil Kuis ulangan menyebut pelajaran yang belum tepat), dipilih Bima untuk Arif + Laras + Nina sesi 18.xx.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+
+### 29 Nov 2026, 18.xx WIB — Bima
+- Tugas prioritas Agenda masih menunggu sumber/jadwal (ANDA & BUAT, BSSR, MBMA Senin 07.xx; DPS AADI diperkirakan 7–8 Des; DES periode II belum terbit); rutin Agenda hanya 07.xx/13.xx. Tim mengerjakan tugas teratas berikutnya: IDE.md #79.
+- Arif + Laras: #79 selesai. Sesudah "Periksa jawaban" di Kuis ulangan, kalimat hasil menyebut pelajaran yang belum tepat, urut soal: "3 dari 8 benar. Belum tepat di: A; B. Baca lagi pelajaran itu, lalu coba ulangi." Laras memilih pemisah titik koma karena judul "Lot, harga, dan biaya transaksi" berisi koma (temuan uji peramban). Bila ada soal belum dijawab, daftar tetap disebut. Ikut diumumkan wilayah hasil (role=status) yang sudah ada. Kuis halaman pelajaran tidak berubah. Tidak menyimpan apa pun.
+- Nina: cek 2f-48 menjalankan potongan kode hasil dengan data contoh (5 kasus) + 4 uji balik. Uji peramban: 8 soal, tanpa scroll horizontal & galat JS di 390px gelap & 1280px terang; kuis pelajaran tetap "Baca lagi bagian yang belum tepat". `node tests/cek.mjs` lolos. Kurikulum tidak berubah → PDF tidak dibuat ulang.
+- Dewi: tangkapan 390px gelap rapi (kalimat panjang pindah baris wajar). Tegar: hanya teks & JS lokal, tidak ada rahasia. Yoga: push ke main.
+- Kirana + Laras: usulan #80 ("Soal lain dari pelajaran yang belum tepat"), dipilih Bima untuk Arif + Laras + Nina sesi 19.xx.
+- Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
