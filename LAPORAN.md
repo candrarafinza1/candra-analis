@@ -2755,3 +2755,10 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Nina: cek 2f-44 + 5 uji balik; cek 2f-43 dibatasi ke `tautSumber`; uji peramban 16/16 tautan sumber & kembali benar di 390px gelap & 1280px terang, tanpa scroll horizontal & galat JS; `node tests/cek.mjs` lolos. Tegar: hanya teks & JS lokal, tanpa simpan/kirim, tidak ada rahasia. Yoga: push ke main.
 - Kirana + Laras: usulan #76 (tautan "Lihat bagian: <judul>" untuk jawaban yang tersebar), dipilih Bima untuk Arif + Laras setelah frasa soal 1–3 tuntas.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
+
+### 29 Nov 2026, 14.xx WIB — Bima
+- Tugas prioritas Agenda masih menunggu sumber/jadwal (ANDA & BUAT, BSSR, MBMA dicari lagi Senin 07.xx; DPS AADI diperkirakan 7–8 Des; DES periode II belum terbit); rutin Agenda hanya 07.xx/13.xx. Tim mengerjakan tugas teratas berikutnya: `sumberFrasa` soal 1–3.
+- Laras + Sari: `sumberFrasa` soal 1–3 untuk lima pelajaran terakhir (Lot & transaksi, Laporan keuangan, Mengelola risiko, Praktik membeli, Praktik analisis sendiri), 15 soal. Semua frasa kalimat yang memang tertulis di pelajaran (mis. "Satu lot sama dengan 100 lembar saham", "Di atas 2 berarti utangnya berat", kotak penting Kontak OJK 157). Tugas selesai: 23 dari 24 soal 1–3 bertautan; sisa satu (Apa itu saham? soal 2) menunggu #76. Galih: istilah ROE/DER/PER pada kalimat sumber sama dengan pelajaran. PDF modul dibuat ulang.
+- Nina: `node tests/cek.mjs` lolos (2f-39 memeriksa semua frasa ada di isi); uji peramban 30/30 tautan "Lihat kalimat sumbernya" + "Kembali ke soal N" benar di 390px gelap & 1280px terang, tanpa scroll horizontal & galat JS. Dewi: tampilan tidak berubah selain tautan yang sudah ada. Tegar: hanya data teks, tidak ada rahasia. Yoga: push ke main.
+- Berikutnya: Arif + Laras + Nina mengerjakan IDE.md #76 (tautan "Lihat bagian: <judul>") sesi 15.xx.
+- Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).

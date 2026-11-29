@@ -1272,4 +1272,4 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Dampak bagi pemula: semua soal punya jalan pintas ke bahan bacaannya, tanpa menambah teks pelajaran.
 - Aturan: tanpa biaya, JS kecil memakai komponen yang sudah ada, gulir halus hanya bila reduced-motion tidak aktif, bisa keyboard, tidak menyimpan apa pun, tanpa bahasa ajakan beli/jual.
 - Usaha: kecil (Laras memilih judul; Arif memperluas `cariSumber`; Nina cek judul ada di isi).
-- Status: dipilih Bima 29 Nov 13.xx; dikerjakan setelah Laras selesai mengisi `sumberFrasa` soal 1–3 (agar daftar soal tanpa tautan sudah lengkap).
+- Status: dipilih Bima 29 Nov 13.xx; dikerjakan setelah Laras selesai mengisi `sumberFrasa` soal 1–3 (agar daftar soal tanpa tautan sudah lengkap). **29 Nov 14.xx:** pengisian selesai; dari 24 soal 1–3 hanya satu yang jawabannya tersebar (Apa itu saham? soal 2, "dua cara memberi hasil"), jadi #76 cukup untuk satu soal itu.

@@ -293,7 +293,8 @@ window.MODUL = [
           "1.000 lembar"
         ],
         "benar": 1,
-        "jelas": "Satu lot = 100 lembar saham."
+        "jelas": "Satu lot = 100 lembar saham.",
+        "sumberFrasa": ["Satu lot sama dengan 100 lembar saham"]
       },
       {
         "soal": "Harga saham Rp500 per lembar. Berapa modal untuk membeli 3 lot, belum termasuk biaya?",
@@ -303,7 +304,8 @@ window.MODUL = [
           "Rp15.000"
         ],
         "benar": 0,
-        "jelas": "Rp500 × 100 lembar × 3 lot = Rp150.000."
+        "jelas": "Rp500 × 100 lembar × 3 lot = Rp150.000.",
+        "sumberFrasa": ["Modal = harga per lembar × 100 × jumlah lot"]
       },
       {
         "soal": "Apa arti T+2?",
@@ -313,7 +315,8 @@ window.MODUL = [
           "Transaksi diselesaikan dua hari bursa setelah transaksi"
         ],
         "benar": 2,
-        "jelas": "Pada T+2 uang benar-benar berpindah dan saham tercatat di rekening efek Anda."
+        "jelas": "Pada T+2 uang benar-benar berpindah dan saham tercatat di rekening efek Anda.",
+        "sumberFrasa": ["Transaksi di pasar reguler diselesaikan dua hari bursa setelah transaksi (T+2)","uang benar-benar berpindah dan saham tercatat di rekening efek Anda"]
       },
       {
         "soal": "Mengapa harga yang Anda masukkan di aplikasi kadang disesuaikan otomatis?",
@@ -370,7 +373,8 @@ window.MODUL = [
           "Harga saham ÷ EPS"
         ],
         "benar": 1,
-        "jelas": "ROE mengukur seberapa efisien perusahaan menghasilkan laba dari modal pemegang saham (ekuitas). Rumus lain di pilihan adalah DER dan PER."
+        "jelas": "ROE mengukur seberapa efisien perusahaan menghasilkan laba dari modal pemegang saham (ekuitas). Rumus lain di pilihan adalah DER dan PER.",
+        "sumberFrasa": ["ROE = laba bersih ÷ total ekuitas × 100%"]
       },
       {
         "soal": "DER yang tinggi berarti…",
@@ -380,7 +384,8 @@ window.MODUL = [
           "Dividen pasti dibagikan"
         ],
         "benar": 0,
-        "jelas": "DER = total liabilitas ÷ ekuitas. Makin tinggi DER, makin berat beban perusahaan saat kondisi sulit."
+        "jelas": "DER = total liabilitas ÷ ekuitas. Makin tinggi DER, makin berat beban perusahaan saat kondisi sulit.",
+        "sumberFrasa": ["seberapa besar utang dibanding modal sendiri","Makin tinggi, makin berat beban perusahaan saat kondisi sulit","DER = total liabilitas ÷ total ekuitas"]
       },
       {
         "soal": "Apakah PER yang rendah selalu berarti sahamnya murah?",
@@ -390,7 +395,8 @@ window.MODUL = [
           "Belum tentu, bisa juga pasar khawatir labanya akan turun"
         ],
         "benar": 2,
-        "jelas": "Satu angka tidak pernah cukup. Bandingkan dengan tahun-tahun sebelumnya dan dengan perusahaan sejenis."
+        "jelas": "Satu angka tidak pernah cukup. Bandingkan dengan tahun-tahun sebelumnya dan dengan perusahaan sejenis.",
+        "sumberFrasa": ["bisa juga berarti pasar khawatir labanya akan turun","Bandingkan dengan tahun-tahun sebelumnya dan dengan perusahaan sejenis"]
       },
       {
         "soal": "Bagaimana cara menghitung dividend yield?",
@@ -457,7 +463,8 @@ window.MODUL = [
           "Daftar saham dari media sosial"
         ],
         "benar": 0,
-        "jelas": "Dana darurat menjaga Anda tidak terpaksa menjual saham saat butuh uang mendadak."
+        "jelas": "Dana darurat menjaga Anda tidak terpaksa menjual saham saat butuh uang mendadak.",
+        "sumberFrasa": ["Siapkan dana darurat dulu sebelum berinvestasi saham"]
       },
       {
         "soal": "Apa yang dimaksud diversifikasi?",
@@ -467,7 +474,8 @@ window.MODUL = [
           "Sering keluar-masuk saham setiap hari"
         ],
         "benar": 1,
-        "jelas": "Dengan menyebar modal, satu masalah tidak menghabiskan semua modal Anda. Diversifikasi mengurangi risiko, tetapi tidak menghilangkannya."
+        "jelas": "Dengan menyebar modal, satu masalah tidak menghabiskan semua modal Anda. Diversifikasi mengurangi risiko, tetapi tidak menghilangkannya.",
+        "sumberFrasa": ["Sebar ke beberapa saham dan sektor (diversifikasi), supaya satu masalah tidak menghabiskan semua modal"]
       },
       {
         "soal": "Ke mana Anda bisa memeriksa atau melaporkan tawaran investasi yang mencurigakan?",
@@ -477,7 +485,8 @@ window.MODUL = [
           "Kontak OJK 157"
         ],
         "benar": 2,
-        "jelas": "OJK menyediakan Kontak OJK 157 untuk bertanya atau melapor."
+        "jelas": "OJK menyediakan Kontak OJK 157 untuk bertanya atau melapor.",
+        "sumberFrasa": ["Anda bisa memeriksanya atau melapor ke Kontak OJK 157"]
       },
       {
         "soal": "Apa yang dimaksud pom-pom saham?",
@@ -534,7 +543,8 @@ window.MODUL = [
           "Bergabung dengan grup yang membagikan kode saham"
         ],
         "benar": 1,
-        "jelas": "Latihan dengan uang virtual dulu, terutama untuk merasakan saat harga turun."
+        "jelas": "Latihan dengan uang virtual dulu, terutama untuk merasakan saat harga turun.",
+        "sumberFrasa": ["Buka fitur Sharia Virtual Trading","Perhatikan perasaan Anda saat harga turun"]
       },
       {
         "soal": "Sebelum memasang order beli, apa yang perlu dipastikan tentang sahamnya?",
@@ -544,7 +554,8 @@ window.MODUL = [
           "Harganya yang paling murah di bursa"
         ],
         "benar": 0,
-        "jelas": "Cek status syariahnya di DES periode berjalan."
+        "jelas": "Cek status syariahnya di DES periode berjalan.",
+        "sumberFrasa": ["Pastikan saham itu tercatat di Daftar Efek Syariah"]
       },
       {
         "soal": "Kapan sebaiknya Anda meninjau ulang saham yang Anda pegang?",
@@ -554,7 +565,8 @@ window.MODUL = [
           "Setiap kali laporan kuartal terbit"
         ],
         "benar": 2,
-        "jelas": "Setiap laporan kuartal terbit, cek apakah alasan Anda dulu masih berlaku. Patokannya laporan keuangan, bukan pergerakan harga harian."
+        "jelas": "Setiap laporan kuartal terbit, cek apakah alasan Anda dulu masih berlaku. Patokannya laporan keuangan, bukan pergerakan harga harian.",
+        "sumberFrasa": ["Tinjau ulang setiap kali laporan kuartal terbit, bukan setiap kali harga naik-turun"]
       },
       {
         "soal": "Anda memesan 10 lot saham lewat e-IPO. Apa yang bisa terjadi setelah penjatahan?",
@@ -659,7 +671,8 @@ window.MODUL = [
           "Berapa orang yang membicarakannya"
         ],
         "benar": 0,
-        "jelas": "Memahami usaha lebih penting daripada menghafal rasio."
+        "jelas": "Memahami usaha lebih penting daripada menghafal rasio.",
+        "sumberFrasa": ["Dari mana uangnya datang? Tulis produk atau jasa utamanya dalam satu kalimat"]
       },
       {
         "soal": "Menurut lembar kerja ini, DER di atas 2 berarti…",
@@ -669,7 +682,8 @@ window.MODUL = [
           "Sahamnya otomatis syariah"
         ],
         "benar": 1,
-        "jelas": "DER di atas 2 berarti total liabilitas lebih dari dua kali ekuitas."
+        "jelas": "DER di atas 2 berarti total liabilitas lebih dari dua kali ekuitas.",
+        "sumberFrasa": ["Di atas 2 berarti utangnya berat","hitung total liabilitas ÷ ekuitas"]
       },
       {
         "soal": "Anda belum bisa menjelaskan cara perusahaan itu menghasilkan uang. Apa yang disarankan?",
@@ -679,7 +693,8 @@ window.MODUL = [
           "Tunda dulu sampai Anda memahaminya"
         ],
         "benar": 2,
-        "jelas": "Keputusan Anda harus bisa dijelaskan dengan alasan Anda sendiri."
+        "jelas": "Keputusan Anda harus bisa dijelaskan dengan alasan Anda sendiri.",
+        "sumberFrasa": ["Kalau Anda belum bisa menjelaskan cara perusahaan itu menghasilkan uang, pelajari usahanya dulu sebelum mengambil keputusan apa pun"]
       },
       {
         "soal": "Di Bagian A, di mana Anda memastikan perusahaan itu masih tercatat syariah?",
