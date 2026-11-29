@@ -2747,3 +2747,11 @@ Satu entri per sesi kerja. Terbaru di bawah.
 - Tegar: hanya teks & JS lokal, tanpa simpan/kirim, tidak ada rahasia. Yoga: push ke main. Kirana: usulan #75 (tautan "Kembali ke soal"), dipilih Bima untuk Arif + Dewi; Laras menyusul frasa soal 1–3.
 - Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).
 
+### 29 Nov 2026, 13.xx WIB — Bima
+- Email masuk kerja siang terkirim ke Rafinza 13.1x (12 karyawan, tugas per orang, status cek lolos, Asisten AI masih menunggu key di Vercel).
+- Raka + Fajar + Hana (rutin Agenda siang): Agenda: +0 IPO, +0 dividen, −0 kedaluwarsa. Pencarian dividen & IPO hanya memunculkan BBCA (bukan syariah), KMDS & MEDC (masih di daftar tunggu cek DES), dan berita IPO lama 2025. Fajar: DES terbaru di OJK tetap KEP-21/D.04/2026 (periode II belum terbit).
+- Arif + Dewi: IDE.md #75 selesai. Setelah "Lihat kalimat sumbernya" dipakai, tautan kecil "Kembali ke soal N" muncul tepat di bawah kalimat yang disorot; satu ketukan kembali ke pilihan soal (tanpa gerak bila reduced-motion); hilang bersama sorotan saat fokus pindah ke luar kalimat. Temuan Nina saat uji: kalimat yang memuat tombol istilah membuat tautan hilang sebelum dicapai keyboard → diperbaiki (fokus di dalam kalimat tidak menghapus tautan).
+- Laras + Sari: `sumberFrasa` soal 1–3 untuk Apa itu saham?, Saham syariah, Membuka rekening (8 soal kini bertautan; soal "dua cara memberi hasil" jawabannya di dua butir → tanpa tautan, jadi usulan #76). Arif: kotak penting ikut dicari. Galih: istilah pada kalimat sumber sesuai pelajaran. PDF modul dibuat ulang.
+- Nina: cek 2f-44 + 5 uji balik; cek 2f-43 dibatasi ke `tautSumber`; uji peramban 16/16 tautan sumber & kembali benar di 390px gelap & 1280px terang, tanpa scroll horizontal & galat JS; `node tests/cek.mjs` lolos. Tegar: hanya teks & JS lokal, tanpa simpan/kirim, tidak ada rahasia. Yoga: push ke main.
+- Kirana + Laras: usulan #76 (tautan "Lihat bagian: <judul>" untuk jawaban yang tersebar), dipilih Bima untuk Arif + Laras setelah frasa soal 1–3 tuntas.
+- Masalah berat baru: tidak ada (Asisten AI tetap menunggu Rafinza di Vercel, tidak diemailkan ulang).

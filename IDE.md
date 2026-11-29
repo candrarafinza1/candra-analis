@@ -1263,4 +1263,13 @@ pelajaran di kertas, dan pergantian Daftar Efek Syariah yang akan datang.
 - Dampak bagi pemula: alur baca ulang → jawab lagi jadi satu ketukan, tidak tersesat di halaman panjang.
 - Aturan: tanpa biaya, JS kecil, gulir halus hanya bila reduced-motion tidak aktif, bisa keyboard, tidak menyimpan apa pun, tanpa bahasa ajakan beli/jual.
 - Usaha: kecil (Arif + Dewi; Nina cek).
-- Status: dipilih Bima 29 Nov 10.xx untuk sesi berikutnya.
+- Status: dipilih Bima 29 Nov 10.xx; **selesai 29 Nov 13.xx** (Arif + Dewi; Nina cek 2f-44 + 5 uji balik). Temuan saat uji: bila kalimat sumber memuat tombol istilah, Tab berhenti di tombol itu dulu; tautan kembali kini tetap ada selama fokus masih di dalam kalimat itu, jadi tetap bisa dicapai keyboard. Kirana meninjau di HP sungguhan begitu bisa.
+
+### 76. Soal yang jawabannya tersebar di beberapa butir: tautan "Lihat bagian: <judul>" (Kirana + Laras, 29 Nov 2026, 13.xx WIB) — kecil
+- Masalah/peluang: saat Laras mengisi `sumberFrasa` soal 1–3, ada soal yang jawabannya tidak tertulis utuh di satu kalimat (mis. "Dua cara saham bisa memberi hasil" di Apa itu saham?: kenaikan harga dan dividen ada di dua butir berbeda). Soal seperti ini dibiarkan tanpa tautan, padahal pemula tetap butuh petunjuk tempat membaca ulang.
+- Ide: field baru `sumberBagian` berisi judul subbagian (h3) yang memuat semua butir jawaban. Bila ada, jawaban yang belum tepat diberi tautan "Lihat bagian: <judul>" yang membawa ke judul itu (perilaku sama dengan #74/#75: fokus, sorotan, Kembali ke soal N).
+- Acuan tren: tautan "baca bagian ini" di aplikasi belajar dan daftar isi lompat di artikel panjang.
+- Dampak bagi pemula: semua soal punya jalan pintas ke bahan bacaannya, tanpa menambah teks pelajaran.
+- Aturan: tanpa biaya, JS kecil memakai komponen yang sudah ada, gulir halus hanya bila reduced-motion tidak aktif, bisa keyboard, tidak menyimpan apa pun, tanpa bahasa ajakan beli/jual.
+- Usaha: kecil (Laras memilih judul; Arif memperluas `cariSumber`; Nina cek judul ada di isi).
+- Status: dipilih Bima 29 Nov 13.xx; dikerjakan setelah Laras selesai mengisi `sumberFrasa` soal 1–3 (agar daftar soal tanpa tautan sudah lengkap).

@@ -435,6 +435,9 @@ tbody tr:hover { background: var(--hover-baris); }
 .kuis-lihat-sumber { font-weight: 600; white-space: nowrap; }
 .sumber-disorot { outline: 3px solid var(--aksen); outline-offset: 4px; border-radius: 4px; }
 .sumber-disorot:focus { outline: 3px solid var(--aksen); }
+/* Arif + Dewi (29 Nov 2026, IDE.md #75): tautan kecil "Kembali ke soal N" di bawah kalimat yang disorot. */
+.kuis-kembali-soal { margin: 8px 0 0; font-size: 0.95rem; }
+.kuis-kembali-soal-taut { font-weight: 600; display: inline-block; padding: 6px 0; }
 
 @media (min-width: 720px) { .kuis { padding: 24px 28px; } }
 /* Latihan urutkan tanggal dividen (Arif + Laras + Dewi, 23 Nov 2026, IDE.md #52). Tanpa animasi. */

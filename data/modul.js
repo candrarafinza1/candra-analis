@@ -18,7 +18,8 @@ window.MODUL = [
           "Menjadi karyawan perusahaan itu"
         ],
         "benar": 1,
-        "jelas": "Saham adalah bukti bahwa Anda ikut memiliki sebagian kecil perusahaan."
+        "jelas": "Saham adalah bukti bahwa Anda ikut memiliki sebagian kecil perusahaan.",
+        "sumberFrasa": ["Saham adalah bukti bahwa Anda ikut memiliki sebagian kecil perusahaan"]
       },
       {
         "soal": "Dua cara saham bisa memberi hasil adalah…",
@@ -38,7 +39,8 @@ window.MODUL = [
           "Uang yang tidak Anda butuhkan dalam waktu dekat"
         ],
         "benar": 2,
-        "jelas": "Harga saham bisa turun. Pakai uang yang bisa Anda tahan untuk jangka panjang."
+        "jelas": "Harga saham bisa turun. Pakai uang yang bisa Anda tahan untuk jangka panjang.",
+        "sumberFrasa": ["gunakan uang yang tidak Anda butuhkan dalam waktu dekat"]
       },
       {
         "soal": "Apa yang bisa terjadi bila bursa menghentikan perdagangan sebuah saham (suspensi)?",
@@ -95,7 +97,8 @@ window.MODUL = [
           "Emitennya sendiri"
         ],
         "benar": 0,
-        "jelas": "DES ditetapkan oleh OJK. Masuk DES berarti lolos kriteria syariah, bukan berarti saham itu disarankan untuk dibeli."
+        "jelas": "DES ditetapkan oleh OJK. Masuk DES berarti lolos kriteria syariah, bukan berarti saham itu disarankan untuk dibeli.",
+        "sumberFrasa": ["daftarnya ditetapkan oleh OJK dalam Daftar Efek Syariah (DES)"]
       },
       {
         "soal": "Berapa batas utang berbasis bunga dibanding total aset agar saham bisa masuk DES?",
@@ -105,7 +108,8 @@ window.MODUL = [
           "Tidak ada batas"
         ],
         "benar": 1,
-        "jelas": "Utang berbasis bunga tidak boleh lebih dari 45% total aset. Angka 10% adalah batas pendapatan tidak halal."
+        "jelas": "Utang berbasis bunga tidak boleh lebih dari 45% total aset. Angka 10% adalah batas pendapatan tidak halal.",
+        "sumberFrasa": ["Utang berbasis bunga tidak lebih dari 45% dari total aset"]
       },
       {
         "soal": "Seberapa sering DES diperbarui secara berkala?",
@@ -115,7 +119,8 @@ window.MODUL = [
           "Dua kali setahun, berlaku 1 Juni dan 1 Desember"
         ],
         "benar": 2,
-        "jelas": "DES terbit akhir Mei dan akhir November. Karena itu status syariah sebuah saham bisa berubah."
+        "jelas": "DES terbit akhir Mei dan akhir November. Karena itu status syariah sebuah saham bisa berubah.",
+        "sumberFrasa": ["pada akhir Mei dan akhir November, berlaku efektif 1 Juni dan 1 Desember"]
       },
       {
         "soal": "Apa beda ISSI dan JII?",
@@ -201,7 +206,8 @@ window.MODUL = [
           "Di rekening perusahaan yang sahamnya Anda beli"
         ],
         "benar": 0,
-        "jelas": "RDN adalah rekening bank atas nama Anda sendiri. Uang tidak masuk ke rekening sekuritas."
+        "jelas": "RDN adalah rekening bank atas nama Anda sendiri. Uang tidak masuk ke rekening sekuritas.",
+        "sumberFrasa": ["rekening bank atas nama Anda untuk menampung uang transaksi"]
       },
       {
         "soal": "Layanan apa yang dipakai untuk memastikan saham benar-benar tercatat atas nama Anda?",
@@ -211,7 +217,8 @@ window.MODUL = [
           "Kolom komentar media sosial"
         ],
         "benar": 1,
-        "jelas": "Lewat AKSes KSEI Anda bisa memantau sendiri kepemilikan saham Anda."
+        "jelas": "Lewat AKSes KSEI Anda bisa memantau sendiri kepemilikan saham Anda.",
+        "sumberFrasa": ["memantau kepemilikan saham Anda sendiri lewat layanan AKSes KSEI"]
       },
       {
         "soal": "Seseorang menawarkan untuk “mengelolakan” uang Anda lewat rekening pribadinya. Sikap yang tepat?",
@@ -221,7 +228,8 @@ window.MODUL = [
           "Tolak, karena itu bukan cara kerja pasar modal yang resmi"
         ],
         "benar": 2,
-        "jelas": "Jangan menitipkan uang ke rekening pribadi seseorang. Transaksi resmi selalu lewat RDN atas nama Anda."
+        "jelas": "Jangan menitipkan uang ke rekening pribadi seseorang. Transaksi resmi selalu lewat RDN atas nama Anda.",
+        "sumberFrasa": ["Jangan pernah menitipkan uang ke rekening pribadi seseorang"]
       },
       {
         "soal": "Apa itu SID (Single Investor Identification)?",

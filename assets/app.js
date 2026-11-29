@@ -253,7 +253,7 @@
     var umpan = [], soalFs = [], wadahPilihan = [], masukan = [], dilipat = [], salahTerakhir = [], tepatTerakhir = [];
     m.kuis.forEach(function (q, i) {
       // Dewi & Nina (18 Nov 08.xx, WCAG 3.3.1): umpan per soal (mis. "Belum dijawab.") terhubung ke kelompok soalnya.
-      var fs = el("fieldset", { class: "kuis-soal", "aria-describedby": "kuis-umpan-" + i });
+      var fs = el("fieldset", { class: "kuis-soal", "aria-describedby": "kuis-umpan-" + i, id: "kuis-soal-" + i });
       fs.appendChild(el("legend", { text: (i + 1) + ". " + q.soal }));
       wadahPilihan[i] = []; masukan[i] = []; dilipat[i] = false;
       q.pilihan.forEach(function (p, j) {
@@ -282,7 +282,7 @@
     // reduced-motion. Bila frasa tidak ditemukan di halaman, tautan tidak ditampilkan.
     function cariSumber(frasa) {
       var rata = function (x) { return String(x || "").replace(/\s+/g, " "); };
-      var calon = o.wadahIsi.querySelectorAll("p, li, td, th, dd, dt, blockquote, figcaption, .kotak-rumus, h2, h3, h4");
+      var calon = o.wadahIsi.querySelectorAll("p, li, td, th, dd, dt, blockquote, figcaption, .kotak-rumus, .kotak-penting, h2, h3, h4");
       for (var k = 0; k < calon.length; k++) {
         var c = calon[k];
         if (c.closest(".kuis, .tandai-selesai")) continue;
@@ -311,12 +311,59 @@
         tujuan.classList.add("sumber-disorot");
         if (!tujuan._sorotDipasang) {
           tujuan._sorotDipasang = true;
-          tujuan.addEventListener("blur", function () { tujuan.classList.remove("sumber-disorot"); });
+          tujuan.addEventListener("blur", function (ev) { if (!dalamKembali(ev.relatedTarget)) lepasSorot(); });
         }
+        pasangKembali(tujuan, i);
       });
       u.appendChild(document.createTextNode(" "));
       u.appendChild(t);
     }
+
+    // Arif + Dewi (29 Nov 2026, IDE.md #75): tepat di bawah kalimat yang disorot muncul tautan kecil "Kembali ke soal N".
+    // Satu tautan per kuis; dipindah ke kalimat terakhir yang dibuka. Klik = gulir & fokus balik ke soal (tanpa gerak bila
+    // reduced-motion). Hilang bersama sorotan saat fokus berpindah ke tempat lain (selain kalimat itu dan tautan ini).
+    var kembaliTaut = el("a", { href: "#", class: "kuis-kembali-soal-taut" });
+    var kembali = el("div", { class: "kuis-kembali-soal" }, [kembaliTaut]);
+    var sorotAktif = null, soalAktif = -1;
+    // Fokus yang lepas ke halaman kosong (relatedTarget null, mis. Safari tidak memfokus tautan saat diklik, atau pindah
+    // tab) tidak menghapus tautan; yang menghapus hanya fokus yang benar-benar pindah ke elemen lain (focusin di bawah).
+    // Fokus yang pindah ke tombol istilah di dalam kalimat itu sendiri juga tidak menghapusnya (Nina, 29 Nov 13.xx:
+    // tanpa ini, pengguna keyboard tidak bisa mencapai tautan kembali bila kalimatnya memuat istilah).
+    function dalamKembali(x) { return !x || kembali.contains(x) || !!(sorotAktif && sorotAktif.contains(x)); }
+    var pantauFokus = false;   // pendengar dipasang saat tautan pertama kali dipakai
+    function pasangPantauFokus() {
+      if (pantauFokus) return; pantauFokus = true;
+      (form.ownerDocument || document).addEventListener("focusin", function (ev) {
+        if (sorotAktif && !sorotAktif.contains(ev.target) && !kembali.contains(ev.target)) lepasSorot();
+      });
+    }
+    function lepasSorot() {
+      if (sorotAktif) sorotAktif.classList.remove("sumber-disorot");
+      if (kembali.parentNode) kembali.parentNode.removeChild(kembali);
+      sorotAktif = null; soalAktif = -1;
+    }
+    function pasangKembali(tujuan, i) {
+      if (sorotAktif && sorotAktif !== tujuan) sorotAktif.classList.remove("sumber-disorot");
+      sorotAktif = tujuan; soalAktif = i;
+      pasangPantauFokus();
+      kembaliTaut.textContent = "Kembali ke soal " + (i + 1);
+      kembaliTaut.setAttribute("href", "#" + soalFs[i].id);
+      // Butir daftar/sel tabel: tautan masuk ke dalamnya (HTML tetap sah); selain itu tepat setelah kalimat.
+      if (/^(LI|TD|TH|DD|DT)$/.test(tujuan.tagName)) tujuan.appendChild(kembali);
+      else tujuan.parentNode.insertBefore(kembali, tujuan.nextSibling);
+    }
+    kembaliTaut.addEventListener("blur", function (ev) { if (!dalamKembali(ev.relatedTarget)) lepasSorot(); });
+    kembaliTaut.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (soalAktif < 0) return;
+      var fs = soalFs[soalAktif];
+      var tenang = false;
+      try { tenang = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* anggap boleh bergerak */ }
+      try { fs.scrollIntoView({ block: "center", behavior: tenang ? "auto" : "smooth" }); } catch (e) { fs.scrollIntoView(); }
+      var tuju = fs.querySelector("input:checked") || fs.querySelector("input");
+      lepasSorot();
+      if (tuju) { try { tuju.focus({ preventScroll: true }); } catch (e) { tuju.focus(); } }
+    });
 
     function lipat(i, ya) {
       dilipat[i] = ya;

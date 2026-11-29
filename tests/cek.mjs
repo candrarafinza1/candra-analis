@@ -107,7 +107,7 @@ ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => M
     const salah = [];
     if (!(js.includes('text: "Lihat kalimat sumbernya"') && js.includes("buatKuis(m, { wadahIsi: wadah })") && /if \(!tepat && !q\.asal && o\.wadahIsi\) tautSumber\(u, q, i\)/.test(js)))
       salah.push("tautan Lihat kalimat sumbernya harus dipasang di kuis pelajaran");
-    const fTaut = js.slice(js.indexOf("function tautSumber("), js.indexOf("function lipat("));
+    const fTaut = js.slice(js.indexOf("function tautSumber("), js.indexOf("var kembaliTaut"));
     if (!(/prefers-reduced-motion: reduce/.test(fTaut) && /behavior: tenang \? "auto" : "smooth"/.test(fTaut) && /tujuan\.focus\(/.test(fTaut) && /setAttribute\("tabindex", "-1"\)/.test(fTaut)))
       salah.push("tautan sumber wajib menghormati reduced-motion dan memindah fokus");
     if (/setTimeout|setInterval/.test(fTaut)) salah.push("sorotan tanpa batas waktu");
@@ -126,6 +126,34 @@ ok(["lot-dan-transaksi", "laporan-keuangan", "mengelola-risiko"].every((id) => M
     [js.replace('tujuan.classList.add("sumber-disorot");', 'tujuan.classList.add("sumber-disorot"); setTimeout(function () {}, 3000);'), css, "batas waktu"],
     [js, css.replace(".sumber-disorot {", ".sumber-lain {"), "sorotan"]
   ]) ok(cek43(rusakJs, rusakCss).some((x) => x.includes(pesan)), `uji balik 2f-43: "${pesan}" harus tertangkap`);
+}
+// Nina (29 Nov 13.xx, cek 2f-44, IDE.md #75): setelah kalimat sumber dibuka, tautan "Kembali ke soal N" muncul di bawahnya,
+// menggulir (tanpa gerak bila reduced-motion) dan memindah fokus balik ke soal, lalu hilang saat fokus pindah ke tempat lain.
+{
+  const cek44 = (js) => {
+    const salah = [];
+    const f = js.slice(js.indexOf("var kembaliTaut"), js.indexOf("function lipat("));
+    if (!(js.indexOf("var kembaliTaut") > 0 && /"Kembali ke soal " \+ \(i \+ 1\)/.test(f) && /pasangKembali\(tujuan, i\);/.test(js)))
+      salah.push("tautan Kembali ke soal N harus dipasang setelah kalimat sumber dibuka");
+    if (!(/prefers-reduced-motion: reduce/.test(f) && /behavior: tenang \? "auto" : "smooth"/.test(f))) salah.push("gulir balik wajib menghormati reduced-motion");
+    if (!/tuju\.focus\(/.test(f)) salah.push("fokus wajib pindah balik ke soal");
+    if (!(/addEventListener\("focusin"/.test(f) && /function lepasSorot\(\)[^}]*removeChild\(kembali\)/.test(f))) salah.push("tautan harus hilang saat fokus pindah");
+    if (/setTimeout|setInterval|pointerdown|mousedown|touchstart/.test(f)) salah.push("tanpa batas waktu & tanpa pendengar turun");
+    if (!/\.kuis-kembali-soal \{/.test(readFileSync("assets/styles.css", "utf8"))) salah.push("gaya .kuis-kembali-soal belum ada");
+    return salah;
+  };
+  const js = readFileSync("assets/app.js", "utf8");
+  const s44 = cek44(js);
+  ok(!s44.length, "2f-44: " + s44.join("; "));
+  const f0 = js.indexOf("var kembaliTaut");
+  const ganti = (a, b) => js.slice(0, f0) + js.slice(f0).replace(a, b);
+  for (const [rusak, pesan] of [
+    [js.replace("pasangKembali(tujuan, i);", ""), "harus dipasang"],
+    [ganti('behavior: tenang ? "auto" : "smooth"', 'behavior: "smooth"'), "reduced-motion"],
+    [ganti("if (tuju) { try { tuju.focus({ preventScroll: true }); } catch (e) { tuju.focus(); } }", ""), "fokus wajib"],
+    [ganti('addEventListener("focusin"', 'addEventListener("klik"'), "hilang saat fokus"],
+    [ganti("var sorotAktif = null", "setTimeout(function () {}, 5000); var sorotAktif = null"), "batas waktu"]
+  ]) ok(cek44(rusak).some((x) => x.includes(pesan)), `uji balik 2f-44: "${pesan}" harus tertangkap`);
 }
 // Nina (29 Nov 07.xx, cek 2f-42): kini kedelapan pelajaran 5 soal
 ok(MODUL.length === 8 && MODUL.every((m) => m.kuis.length === 5), "2f-42: kedelapan pelajaran masing-masing 5 soal");
